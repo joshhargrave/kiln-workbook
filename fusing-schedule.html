@@ -452,7 +452,7 @@
       <div class="field recipe"><label for="r_process">Process</label>
         <select id="r_process"></select></div>
       <div class="field recipe"><label for="r_thk">Thickness (mm)</label>
-        <select id="r_thk"><option>3</option><option selected>6</option><option>9</option><option>12</option><option>19</option><option>25</option></select></div>
+        <select id="r_thk"><option>3</option><option selected>6</option><option>9</option><option>12</option><option>15</option><option>18</option><option>21</option><option>24</option></select></div>
       <div class="field recipe"><label for="r_caution">Caution</label>
         <select id="r_caution">
           <option value="Standard">Standard (full-speed heat-up)</option>
@@ -1005,10 +1005,13 @@ const THK = [
   {mm:6,  initial:300, squeeze:100, soak:60,  cool1:100, cool2:200, final:300},
   {mm:9,  initial:250, squeeze:100, soak:90,  cool1:75,  cool2:150, final:250},
   {mm:12, initial:200, squeeze:100, soak:120, cool1:50,  cool2:100, final:200},
-  // 19 and 25 mm: soak and first two cooling rates from Bullseye's Annealing Thick Slabs
-  // chart (3/4" and 1" rows, rounded down); heat-up and final cool kept slower than 12 mm
-  {mm:19, initial:150, squeeze:100, soak:180, cool1:45,  cool2:80,  final:150},
-  {mm:25, initial:100, squeeze:100, soak:240, cool1:27,  cool2:49,  final:100}
+  // 15 to 24 mm: worked out from Bullseye's Annealing Thick Slabs chart, which slows its
+  // cooling rates with thickness squared and soaks 4 hrs per inch (25 mm row: 4 hrs, 27, 49, 162),
+  // then held to never cool faster than the 12 mm row above. Heat-up rates are a gentle step down.
+  {mm:15, initial:175, squeeze:100, soak:150, cool1:50,  cool2:100, final:200},
+  {mm:18, initial:150, squeeze:100, soak:180, cool1:50,  cool2:97,  final:200},
+  {mm:21, initial:125, squeeze:100, soak:200, cool1:39,  cool2:71,  final:200},
+  {mm:24, initial:100, squeeze:100, soak:230, cool1:30,  cool2:54,  final:180}
 ];
 
 // maps the Process dropdown -> temp-table key
