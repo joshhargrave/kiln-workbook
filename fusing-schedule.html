@@ -321,6 +321,89 @@
   @media(max-width:640px){ .photo-strip{grid-template-columns:repeat(2,1fr)} }
   @media print{ .photo-del,.photo-actions{display:none !important}
     .photo-strip{grid-template-columns:repeat(2,1fr)} }
+  /* ---- readability at the bench ---- */
+  :root{--ink-dim:#9ba1a9;--ink-faint:#7d838c}
+  .field label{font-size:11.5px}
+  .phead .hint{font-size:12px}
+  table.sched th{font-size:11px}
+  table.sched th .u{font-size:10px}
+  @media(max-width:640px){
+    input,select,textarea{font-size:16px}          /* 16px stops iPhone zooming in on tap */
+    body{padding:18px 14px 60px}
+    .panel{padding:16px 14px 18px}
+  }
+  /* ---- save menu ---- */
+  .save-wrap{position:relative;display:flex;flex:1 1 0}
+  .save-wrap .print-btn{flex:1 1 auto}
+  .save-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:250px;
+    background:var(--raised-2);border:1px solid var(--hairline-bright);border-radius:4px;padding:6px;
+    box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .save-menu button{display:block;width:100%;text-align:left;background:transparent;border:none;color:var(--ink);
+    font-family:"Space Grotesk",sans-serif;font-size:15px;padding:10px 10px;border-radius:3px;cursor:pointer}
+  .save-menu button:hover{background:var(--amber-fill);color:var(--amber)}
+  .save-menu small{display:block;font-size:12px;color:var(--ink-dim);margin-top:2px}
+  @media(max-width:640px){.save-menu{left:0;right:auto;width:100%}}
+  /* ---- summary bar ---- */
+  .sumbar{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+    background:var(--hairline);border:1px solid var(--hairline);border-radius:4px;overflow:hidden;margin:0 0 16px;
+    box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  .sumbar .sb{background:var(--raised);padding:9px 12px;min-width:0}
+  .sumbar{padding-top:env(safe-area-inset-top)}
+  .sumbar .k{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
+  .sumbar .v{display:block;font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sumbar .sb.top{box-shadow:inset 0 -3px 0 var(--h-yellow)}
+  .sumbar .sb.top .v{color:var(--h-yellow)}
+  .sumbar .sb.past .v{color:var(--ink-faint);text-decoration:line-through}
+  @media(max-width:480px){.sumbar .sb{padding:8px 8px}.sumbar .v{font-size:13.5px}.sumbar .k{font-size:10.5px}}
+  .resume{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-dim);margin:-6px 0 16px}
+  .resume[hidden]{display:none}
+  /* ---- job details fold ---- */
+  .job-fold{margin-top:16px;border-top:1px solid var(--hairline);padding-top:12px}
+  .job-fold summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .job-fold summary::-webkit-details-marker{display:none}
+  .jf-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .jf-title::before{content:"+ ";color:var(--amber)}
+  .job-fold[open] .jf-title::before{content:"\2013 "}
+  .jf-sum{font-size:13px;color:var(--ink-dim)}
+  /* ---- segments on a phone: skip the in-between time columns ---- */
+  td.clock .short, th .short-lbl{display:none}
+  @media(max-width:640px){
+    table.sched{min-width:0;font-size:14px}
+    table.sched .xcol{display:none}
+    table.sched td.inp input{font-size:16px;padding:8px 6px}
+    table.sched th{padding:0 6px 8px}
+    table.sched td .cell{padding:3px 6px}
+    td.clock .full, th .full-lbl{display:none}
+    td.clock .short, th .short-lbl{display:inline}
+  }
+  /* ---- curve legend ---- */
+  .curve-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--ink-dim)}
+  .curve-legend b{color:var(--ink);font-weight:500;font-family:"JetBrains Mono",monospace;font-size:12.5px}
+  .lg-item{display:inline-flex;align-items:center;gap:6px}
+  .lg-dash{display:inline-block;width:16px;border-top:2px dashed}
+  .lg-total{margin-left:auto}
+  /* ---- My firings ---- */
+  dialog.hist{background:var(--raised);color:var(--ink);border:1px solid var(--hairline-bright);border-radius:6px;
+    width:min(560px, calc(100vw - 24px));max-height:80vh;padding:16px}
+  dialog.hist::backdrop{background:rgba(0,0,0,.6)}
+  .hist-head{display:flex;align-items:center;justify-content:space-between}
+  .hist-head h2{margin:0;font-size:17px}
+  .hist-note{font-size:13px;color:var(--ink-dim);margin:6px 0 12px}
+  .hist-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .hist-list li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--void);
+    border:1px solid var(--hairline);border-radius:4px;padding:10px 12px}
+  .h-main{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13.5px;color:var(--ink-dim)}
+  .h-main b{color:var(--ink);font-size:15px}
+  .h-act{display:flex;gap:6px;flex:0 0 auto}
+  .h-empty{color:var(--ink-dim);font-size:14px;justify-content:flex-start !important}
+  .hist-foot{margin-top:12px}
+  .hist-list li.on{border-color:var(--amber-line)}
+  .h-tag{font-size:12.5px;color:var(--h-orange)}
+  .h-tag.done{color:var(--book)}
+  .h-open{font-size:12.5px;color:var(--amber);align-self:center;padding:0 6px}
+  .h-kind{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--amber);margin-right:4px}
+  @media(max-width:640px){ table.sched td.stage, table.sched th.stagecol{display:none} }
+  @media print{.sumbar,.resume,.curve-legend .lg-total,dialog.hist,.save-menu{display:none !important}}
 </style>
 </head>
 <body>
@@ -340,64 +423,69 @@
         <button type="button" id="unit-c" onclick="setUnit('C')">°C</button>
       </div>
       <div class="btn-row">
-        <button class="print-btn" id="btn-html" onclick="saveSnapshot()">Save HTML</button>
-        <button class="print-btn" id="btn-pdf" onclick="savePDF()">Save PDF to print</button>
+        <div class="save-wrap">
+          <button class="print-btn" id="btn-save" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleSaveMenu(event)">Save &#9662;</button>
+          <div class="save-menu" id="save-menu" hidden>
+            <button type="button" id="btn-tohist" onclick="saveToHistory()">Save to My firings<small>Come back later to add notes and photos</small></button>
+            <button type="button" id="btn-pdf" onclick="closeSaveMenu();savePDF()">Save PDF to print<small>Schedule and firing record</small></button>
+            <button type="button" id="btn-html" onclick="closeSaveMenu();saveSnapshot()">Save as a file<small>Opens later in any browser</small></button>
+          </div>
+        </div>
+        <button class="print-btn" type="button" onclick="openHistory()">My firings</button>
       </div>
     </div>
   </header>
 
-  <!-- job meta -->
-  <div class="panel" style="margin-bottom:22px">
-    <div class="phead"><span class="n">00</span><h2>Job</h2></div>
-    <div class="job-rows">
-      <div class="meta-grid c2">
-        <div class="field"><label for="m_artist">Name</label><input id="m_artist" type="text" placeholder="—"></div>
-        <div class="field"><label for="m_phone">Phone</label><input id="m_phone" type="tel" placeholder="—"></div>
-      </div>
-      <div class="meta-grid c3">
-        <div class="field"><label for="m_name">Project name</label><input id="m_name" type="text" placeholder="Project 1" value="Project 1"></div>
-        <div class="field"><label for="m_kiln">Kiln #</label><input id="m_kiln" type="text" placeholder="—"></div>
-        <div class="field"><label for="m_prog">User program #</label><input id="m_prog" type="text" placeholder="—"></div>
-      </div>
-    </div>
+  <div class="sumbar" id="sumbar">
+    <div class="sb top" id="sb_top"><span class="k">Top temp</span><span class="v">&mdash;</span></div>
+    <div class="sb"><span class="k">Ends</span><span class="v" id="sb_end">&mdash;</span></div>
+    <div class="sb"><span class="k">Total</span><span class="v" id="sb_total">&mdash;</span></div>
   </div>
+  <div class="resume" id="resume" hidden><span id="resume_txt"></span><button type="button" class="reset-btn" onclick="startFresh()">Start a new firing</button></div>
 
-  <!-- recipe -->
+  <!-- recipe + start -->
   <div class="panel" style="margin-bottom:22px">
-    <div class="phead"><span class="n">01</span><h2>Recipe</h2></div>
+    <div class="phead"><span class="n">01</span><h2>Recipe and start time</h2></div>
     <div class="recipe-grid">
       <div class="field recipe"><label for="r_glass">Glass</label>
         <select id="r_glass"></select></div>
       <div class="field recipe"><label for="r_process">Process</label>
         <select id="r_process"></select></div>
       <div class="field recipe"><label for="r_thk">Thickness (mm)</label>
-        <select id="r_thk"><option>3</option><option selected>6</option><option>9</option><option>12</option></select></div>
+        <select id="r_thk"><option>3</option><option selected>6</option><option>9</option><option>12</option><option>19</option><option>25</option></select></div>
       <div class="field recipe"><label for="r_caution">Caution</label>
         <select id="r_caution">
           <option value="Standard">Standard (full-speed heat-up)</option>
           <option value="Cautious">Cautious (half-speed heat-up, gentler)</option>
-          <option value="Very cautious">Very cautious (⅓-speed heat-up, gentlest)</option>
+          <option value="Very cautious">Very cautious (&#8531;-speed heat-up, gentlest)</option>
         </select></div>
-
     </div>
-  </div>
-
-  <!-- start clock -->
-  <div class="panel" style="margin-bottom:22px">
-    <div class="phead"><span class="n">02</span><h2>Start time</h2>
-      <span class="hint">clock times below are figured from this</span></div>
-    <div class="start-row">
+    <div class="start-row" style="margin-top:14px">
       <div class="field"><label for="s_date">Start date</label><input id="s_date" type="date"></div>
-      <div class="field"><label for="s_hour">Hour (1–12)</label><input id="s_hour" type="text" inputmode="numeric" min="1" max="12" value="9"></div>
+      <div class="field"><label for="s_hour">Hour (1&ndash;12)</label><input id="s_hour" type="text" inputmode="numeric" min="1" max="12" value="9"></div>
       <div class="field"><label for="s_min">Minute</label><input id="s_min" type="text" inputmode="numeric" min="0" max="59" value="0"></div>
       <div class="field"><label for="s_ampm">AM / PM</label><select id="s_ampm"><option selected>AM</option><option>PM</option></select></div>
       <div class="field"><label for="s_delay">Delay (hrs)</label><input id="s_delay" type="text" inputmode="decimal" min="0" step="0.5" value="0"></div>
     </div>
+    <details class="job-fold" id="job_fold">
+      <summary><span class="jf-title">Job details</span><span class="jf-sum" id="jf_sum">name, phone, project, kiln, program</span></summary>
+      <div class="job-rows" style="margin-top:12px">
+        <div class="meta-grid c2">
+          <div class="field"><label for="m_artist">Name</label><input id="m_artist" type="text" placeholder="&mdash;"></div>
+          <div class="field"><label for="m_phone">Phone</label><input id="m_phone" type="tel" placeholder="&mdash;"></div>
+        </div>
+        <div class="meta-grid c3">
+          <div class="field"><label for="m_name">Project name</label><input id="m_name" type="text" placeholder="Project 1" value="Project 1"></div>
+          <div class="field"><label for="m_kiln">Kiln #</label><input id="m_kiln" type="text" placeholder="&mdash;"></div>
+          <div class="field"><label for="m_prog">User program #</label><input id="m_prog" type="text" placeholder="&mdash;"></div>
+        </div>
+      </div>
+    </details>
   </div>
 
   <!-- segments -->
   <div class="panel" style="margin-bottom:22px">
-    <div class="phead"><span class="n">03</span><h2>Segments</h2></div>
+    <div class="phead"><span class="n">02</span><h2>Segments</h2></div>
     <div class="readouts" style="margin-bottom:14px">
       <div class="ro"><div class="k">Total time</div><div class="v" id="r_total">—</div></div>
       <div class="ro"><div class="k">Estimated end</div><div class="v" id="r_end">—</div></div>
@@ -411,11 +499,11 @@
           <th>Target<span class="u">°<span class="u-lbl">F</span></span></th>
           <th>Hold<span class="u">hr</span></th>
           <th>Hold<span class="u">min</span></th>
-          <th class="l">Stage</th>
-          <th>Ramp<span class="u">h:mm</span></th>
-          <th>Segment<span class="u">h:mm</span></th>
-          <th>Cumulative<span class="u">h:mm</span></th>
-          <th class="l">Segment Complete Time</th>
+          <th class="l stagecol">Stage</th>
+          <th class="xcol">Ramp<span class="u">h:mm</span></th>
+          <th class="xcol">Segment<span class="u">h:mm</span></th>
+          <th class="xcol">Cumulative<span class="u">h:mm</span></th>
+          <th class="l"><span class="full-lbl">Segment Complete Time</span><span class="short-lbl">Done at</span></th>
         </tr></thead>
         <tbody id="segbody"></tbody>
       </table>
@@ -434,14 +522,14 @@
 
   <!-- curve -->
   <div class="panel curve-panel">
-    <div class="phead"><span class="n">04</span><h2>Firing curve</h2>
+    <div class="phead"><span class="n">03</span><h2>Firing curve</h2>
       <span class="hint">temperature over cumulative time</span></div>
     <div class="curve-box"><svg class="curve" id="curve" viewBox="0 0 720 300" preserveAspectRatio="xMidYMid meet"></svg></div>
-    <div class="curve-axis-note"><span>0 h</span><span id="curve-xmax">— h</span></div>
+    <div class="curve-legend" id="curve-legend"></div>
   </div>
 
   <div class="panel log-panel" style="margin-top:22px">
-    <div class="phead"><span class="n">05</span><h2>Firing record</h2>
+    <div class="phead"><span class="n">04</span><h2>Firing record</h2>
       <span class="hint">your notes, included in the printed PDF</span></div>
     <div class="field"><label for="lg_desc">Description / sketch</label>
       <textarea id="lg_desc" rows="3" placeholder=""></textarea></div>
@@ -461,21 +549,21 @@
     <div class="field"><label for="lg_notes">Notes on results: success / devit / cracking / flashing / ideas for next time</label>
       <textarea id="lg_notes" rows="3" placeholder=""></textarea></div>
       <div class="field photo-field">
-        <label>Photos<span class="photo-count" id="ph_count">0 / 4</span></label>
+        <label>Photos<span class="photo-count" id="ph_count">0 / 12</span></label>
         <div class="photo-strip" id="ph_strip"></div>
         <div class="photo-actions">
           <input type="file" id="ph_file" accept="image/jpeg,image/png" multiple
                  style="display:none" onchange="phPick(this)">
           <button type="button" class="print-btn" id="ph_add"
                   onclick="document.getElementById('ph_file').click()">Add photos</button>
-          <span class="photo-hint">jpeg or png &middot; page 2 of the pdf</span>
+          <span class="photo-hint">jpeg or png &middot; added at the end of the PDF</span>
         </div>
       </div>
   </div>
 
   <!-- reference tables -->
   <div class="panel ref-panel" style="margin-top:22px">
-    <div class="phead"><span class="n">06</span><h2>Reference tables</h2></div>
+    <div class="phead"><span class="n">05</span><h2>Reference tables</h2></div>
     <p class="ref-note">The generated schedule reads these two tables. The active glass and thickness for your current recipe are highlighted.</p>
     <div class="ref-grid">
       <div>
@@ -496,6 +584,12 @@
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="hist" class="hist">
+  <div class="hist-head"><h2>My firings</h2><button type="button" class="reset-btn" onclick="closeHistory()">Close</button></div>
+  <p class="hist-note">Save a firing here before you start the kiln. Open it again after it fires to add notes and photos. Casting and fusing firings share this list. They stay on this device only, and clearing your browser data removes them.</p>
+  <ul id="hist-list" class="hist-list"></ul>
+  <div class="hist-foot"><button type="button" class="print-btn" onclick="saveToHistory()">Save the current firing</button></div>
+</dialog>
 
 <script id="pdflib-core">/** @license
  *
@@ -910,7 +1004,11 @@ const THK = [
   {mm:3,  initial:300, squeeze:100, soak:45,  cool1:200, cool2:300, final:"AFAP"},
   {mm:6,  initial:300, squeeze:100, soak:60,  cool1:100, cool2:200, final:300},
   {mm:9,  initial:250, squeeze:100, soak:90,  cool1:75,  cool2:150, final:250},
-  {mm:12, initial:200, squeeze:100, soak:120, cool1:50,  cool2:100, final:200}
+  {mm:12, initial:200, squeeze:100, soak:120, cool1:50,  cool2:100, final:200},
+  // 19 and 25 mm: soak and first two cooling rates from Bullseye's Annealing Thick Slabs
+  // chart (3/4" and 1" rows, rounded down); heat-up and final cool kept slower than 12 mm
+  {mm:19, initial:150, squeeze:100, soak:180, cool1:45,  cool2:80,  final:150},
+  {mm:25, initial:100, squeeze:100, soak:240, cool1:27,  cool2:49,  final:100}
 ];
 
 // maps the Process dropdown -> temp-table key
@@ -1043,7 +1141,7 @@ function startDateTime(){
 
 /* ---------------- recipe generation ---------------- */
 function cautionFactor(c){ return c==="Cautious"?0.5 : c==="Very cautious"?0.33 : 1; }
-function clampThk(mm){ return Math.min(12, Math.max(3, mm)); }
+function clampThk(mm){ return Math.min(THK[THK.length-1].mm, Math.max(3, mm)); }
 function thkBracket(mm){ const c=clampThk(mm); return THK.find(t=>t.mm>=c) || THK[THK.length-1]; }
 function holdParts(minutes){ return {hh:String(Math.floor(minutes/60)), hm:String(minutes%60)}; }
 
@@ -1123,9 +1221,9 @@ function buildRows(){
        <td class="inp"><input data-k="hh"     data-i="${i}" type="text" inputmode="decimal" value="" placeholder="0"></td>
        <td class="inp"><input data-k="hm"     data-i="${i}" type="text" inputmode="decimal" value="" placeholder="0"></td>
        <td class="inp stage"><input data-k="stage"  data-i="${i}" type="text" value="" placeholder="—"></td>
-       <td class="calc ramp"><span class="cell"></span></td>
-       <td class="calc segt"><span class="cell"></span></td>
-       <td class="calc cum"><span class="cell"></span></td>
+       <td class="calc ramp xcol"><span class="cell"></span></td>
+       <td class="calc segt xcol"><span class="cell"></span></td>
+       <td class="calc cum xcol"><span class="cell"></span></td>
        <td class="clock l"><span class="cell"></span></td>`;
     tb.appendChild(tr);
   }
@@ -1185,7 +1283,9 @@ function recalc(){
     }
     segCell.textContent = fmtHM(segT);
     cumCell.textContent = fmtHM(cum);
-    clkCell.textContent = base ? fmtClock(new Date(base.getTime()+cum*3600*1000)) : "—";
+    if(base){ const dd=new Date(base.getTime()+cum*3600*1000);
+      clkCell.innerHTML = `<span class="full">${fmtClock(dd)}</span><span class="short">${fmtShort(dd)}</span>`; }
+    else clkCell.textContent = "—";
 
     if(target > maxTarget){ maxTarget = target; maxAtCum = cumBefore + rh; }
 
@@ -1196,6 +1296,7 @@ function recalc(){
   const total = cum;
   $("r_total").textContent = rows.length ? fmtDur(total) : "—";
   $("r_top").textContent = rows.length ? `${dispTemp(maxTarget)}°${UNIT}` : "—";
+  TOPAT = rows.length ? {cum:maxAtCum, temp:maxTarget} : null;
   if(base && rows.length){
     $("r_check").textContent = fmtClock(new Date(base.getTime()+maxAtCum*3600*1000));
     $("r_end").textContent   = fmtClock(new Date(base.getTime()+total*3600*1000));
@@ -1206,6 +1307,9 @@ function recalc(){
 
   paintBookCells();
   drawCurve(startTemp, rows.length ? maxTarget : 0, total);
+  trimRows();
+  updateSumbar(total, rows.length);
+  scheduleAutosave();
 }
 
 function paintBookCells(){
@@ -1243,10 +1347,22 @@ function resetToRecommended(){
 }
 
 /* ---------------- firing curve ---------------- */
+function niceStep(range, ticks){
+  const raw = Math.max(range,1)/ticks;
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const m = raw/p;
+  return (m<=1?1 : m<=2?2 : m<=2.5?2.5 : m<=5?5 : 10)*p;
+}
 function drawCurve(startTemp, maxTarget, total){
   const svg = $("curve");
-  const W=720, H=300, padL=54, padR=18, padT=16, padB=34;
+  // draw at the real on-screen width so text stays a readable size on a phone
+  const boxW = (svg.parentNode && svg.parentNode.getBoundingClientRect().width) || 720;
+  const W = Math.max(300, Math.round(boxW));
+  const narrow = W < 560;
+  const H = narrow ? 230 : 300;
+  const padL=46, padR=14, padT=12, padB=36;
   const plotW = W-padL-padR, plotH = H-padT-padB;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
   const pts = [[0, startTemp, -1]];
   let prevTemp = startTemp, cum = 0, chainBroken=false;
@@ -1266,29 +1382,23 @@ function drawCurve(startTemp, maxTarget, total){
   }
 
   const tMax = Math.max(total, 1);
-  const yMax = Math.max(maxTarget, startTemp, 1) * 1.06;
+  // round temperature ticks in the unit on screen (500s in F, 200s in C)
+  const dMax = Math.max(dispNum(maxTarget,"temp"), dispNum(startTemp,"temp"), 1);
+  const step = niceStep(dMax, narrow ? 3 : 4);
+  const yTop = Math.ceil((dMax*1.04)/step)*step;
   const X = t => padL + (t/tMax)*plotW;
-  const Y = v => padT + plotH - (v/yMax)*plotH;
-
-  const grad = `
-    <linearGradient id="heat" x1="0" y1="${padT+plotH}" x2="0" y2="${padT}" gradientUnits="userSpaceOnUse">
-      <stop offset="0"    stop-color="var(--h-cold)"/>
-      <stop offset="0.42" stop-color="var(--h-red)"/>
-      <stop offset="0.66" stop-color="var(--h-orange)"/>
-      <stop offset="0.85" stop-color="var(--h-amber)"/>
-      <stop offset="1"    stop-color="var(--h-yellow)"/>
-    </linearGradient>`;
+  const Yd = v => padT + plotH - (v/yTop)*plotH;          // v in display units
+  const Y = f => Yd(dispNum(f,"temp"));                    // f in canonical F
+  const font = 'font-family="JetBrains Mono, monospace"';
 
   let grid = "";
-  const yTicks = 4;
-  for(let k=0;k<=yTicks;k++){
-    const v = yMax*k/yTicks;
-    const y = Y(v);
+  for(let v=0; v<=yTop+1e-9; v+=step){
+    const y = Yd(v);
     grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="var(--hairline)" stroke-width="1"/>`;
-    grid += `<text x="${padL-8}" y="${(y+3.5).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-faint)">${dispTemp(v)}</text>`;
+    grid += `<text x="${padL-7}" y="${(y+4).toFixed(1)}" text-anchor="end" ${font} font-size="11" fill="var(--ink-dim)">${Math.round(v)}</text>`;
   }
   const base = startDateTime();
-  const xTicks = 4;
+  const xTicks = narrow ? 2 : 4;
   for(let k=0;k<=xTicks;k++){
     const t = tMax*k/xTicks, x=X(t);
     grid += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT+plotH}" stroke="var(--hairline)" stroke-width="1" opacity="0.5"/>`;
@@ -1296,32 +1406,40 @@ function drawCurve(startTemp, maxTarget, total){
     const xa = k===0 ? padL : (k===xTicks ? W-padR : x);
     if(base){
       const d = new Date(base.getTime()+t*3600*1000);
-      const wd = d.toLocaleDateString([], {weekday:"short"});
-      const tm = d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
-      grid += `<text x="${xa.toFixed(1)}" y="${padT+plotH+15}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-faint)">${wd}</text>`;
-      grid += `<text x="${xa.toFixed(1)}" y="${padT+plotH+25}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-faint)">${tm}</text>`;
+      grid += `<text x="${xa.toFixed(1)}" y="${padT+plotH+15}" text-anchor="${anchor}" ${font} font-size="11" fill="var(--ink-dim)">${d.toLocaleDateString([], {weekday:"short"})}</text>`;
+      grid += `<text x="${xa.toFixed(1)}" y="${padT+plotH+28}" text-anchor="${anchor}" ${font} font-size="11" fill="var(--ink-dim)">${d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"})}</text>`;
     } else {
-      grid += `<text x="${xa.toFixed(1)}" y="${padT+plotH+16}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-faint)">${t.toFixed(t<10?1:0)}h</text>`;
+      grid += `<text x="${xa.toFixed(1)}" y="${padT+plotH+16}" text-anchor="${anchor}" ${font} font-size="11" fill="var(--ink-dim)">${t.toFixed(t<10?1:0)} h</text>`;
     }
   }
 
   let line="", area="";
   if(pts.length>1){
     const segCol = s => `hsl(${(18+(s>=0?s:0)*30)%360},58%,62%)`;
-    const yBase = Y(0).toFixed(1);
+    const yBase = (padT+plotH).toFixed(1);
     for(let li=1; li<pts.length; li++){ const A=pts[li-1], B=pts[li];
       const x1=X(A[0]).toFixed(1), y1=Y(A[1]).toFixed(1), x2=X(B[0]).toFixed(1), y2=Y(B[1]).toFixed(1);
-      area += `<polygon points="${x1},${y1} ${x2},${y2} ${x2},${yBase} ${x1},${yBase}" fill="${segCol(B[2])}" fill-opacity="0.3" stroke="none"/>`;
-      if(A[2]>=0 && A[2]!==B[2]) area += `<line x1="${x1}" y1="${yBase}" x2="${x1}" y2="${y1}" stroke="var(--void)" stroke-width="1.4"/>`;
-      line += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${segCol(B[2])}" stroke-width="2.4" stroke-linecap="round"/>`;
+      area += `<polygon points="${x1},${y1} ${x2},${y2} ${x2},${yBase} ${x1},${yBase}" fill="${segCol(B[2])}" fill-opacity="0.28" stroke="none"/>`;
+      line += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${segCol(B[2])}" stroke-width="2.6" stroke-linecap="round"/>`;
     }
-    line += pts.filter((p,idx)=>idx>0).map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.2" fill="var(--void)" stroke="${segCol(p[2])}" stroke-width="1.4"/>`).join("");
+    line += pts.filter((p,idx)=>idx>0).map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.6" fill="var(--void)" stroke="${segCol(p[2])}" stroke-width="1.5"/>`).join("");
   }
+  const yLabel = `<text x="12" y="${padT+plotH/2}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" fill="var(--ink-dim)" transform="rotate(-90 12 ${padT+plotH/2})">°${UNIT}</text>`;
 
-  const yLabel = `<text x="14" y="${padT+plotH/2}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="var(--ink-faint)" transform="rotate(-90 14 ${padT+plotH/2})" letter-spacing="1">°${UNIT}</text>`;
+  // check lines on the chart; their names and times go in the legend underneath,
+  // so no label ever sits on top of a line
+  let marks="", legend="";
+  // one marker: when the kiln reaches top temperature, the time to be there and look
+  if(TOPAT && isFinite(TOPAT.cum) && TOPAT.cum<=tMax+1e-9){
+    const x=X(TOPAT.cum), col="var(--h-yellow)";
+    const tstr = base ? fmtShort(new Date(base.getTime()+TOPAT.cum*3600*1000)) : fmtHM(TOPAT.cum)+" in";
+    marks += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${(padT+plotH).toFixed(1)}" stroke="${col}" stroke-width="2" stroke-dasharray="5 4" opacity="0.95"/>`;
+    legend += `<span class="lg-item"><span class="lg-dash" style="border-color:${col}"></span>Top temp ${dispTemp(TOPAT.temp)}°${UNIT} <b>${tstr}</b></span>`;
+  }
+  legend += `<span class="lg-item lg-total">${tMax.toFixed(tMax<10?1:0)} h total</span>`;
 
-  svg.innerHTML = `<defs>${grad}</defs>${grid}${area}${line}${yLabel}`;
-  $("curve-xmax").textContent = tMax.toFixed(tMax<10?1:0)+" h";
+  svg.innerHTML = `${grid}${area}${line}${marks}${yLabel}`;
+  const lg = $("curve-legend"); if(lg) lg.innerHTML = legend;
 }
 
 /* ---------------- reference tables ---------------- */
@@ -1493,7 +1611,9 @@ function buildSnapshotHTML(){
   clone.querySelectorAll("#snapshot-state").forEach(n=>n.remove());
   clone.querySelectorAll("#toast").forEach(n=>{ n.textContent=""; n.classList.remove("show"); });
   clone.querySelectorAll("#pdflib-core,#pdflib-autotable,#btn-pdf").forEach(n=>n.remove());
-  clone.querySelectorAll("#ph_strip").forEach(n=>{ n.innerHTML=""; });  // photos ride in the JSON state, not twice
+  clone.querySelectorAll("#ph_strip").forEach(n=>{ n.innerHTML=""; });
+  clone.querySelectorAll("#hist-list").forEach(n=>{ n.innerHTML=""; });
+  clone.querySelectorAll("#resume").forEach(n=>{ n.hidden=true; });  // photos ride in the JSON state, not twice
   const s=document.createElement("script");
   s.type="application/json"; s.id="snapshot-state";
   s.textContent=JSON.stringify(state).replace(/</g,"\\u003c");
@@ -1526,7 +1646,7 @@ function saveSnapshot(){
    Files are read locally, shrunk through a canvas and held as JPEG data URLs.
    Nothing is uploaded anywhere. They ride along in the saved HTML snapshot and
    print on their own page at the end of the PDF. */
-const PH_MAX = 4, PH_EDGE = 1600, PH_QUALITY = 0.82;
+const PH_MAX = 12, PH_EDGE = 1400, PH_QUALITY = 0.8;
 let PHOTOS = [];   // [{src, w, h}]
 
 function phIsHeic(file){
@@ -1564,6 +1684,7 @@ function phRender(){
   ).join("");
   const c = $("ph_count"); if(c) c.textContent = PHOTOS.length + " / " + PH_MAX;
   const b = $("ph_add");   if(b) b.disabled = PHOTOS.length >= PH_MAX;
+  scheduleAutosave();
 }
 
 async function phPick(input){
@@ -1591,31 +1712,30 @@ document.addEventListener("click", function(e){
 
 /* page 2 of the PDF: up to four photos, sized to fill without distorting */
 function pdfPhotoPage(doc, photos, L, R, CX, FOOT, filename){
-  const list = (photos || []).filter(p => p && p.src).slice(0, PH_MAX);
-  if(!list.length) return;
-  doc.addPage();
-  doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.setTextColor(20);
-  doc.text("Photos", L, 50);
-  let y = 59; doc.setDrawColor(20); doc.setLineWidth(0.8); doc.line(L, y, R, y); y += 19;
-
-  const BOT = 752, W = R - L, H = BOT - y, GAP = 16;
-  const cols = list.length <= 2 ? 1 : 2;
-  const rows = list.length <= 1 ? 1 : 2;
-  const cw = (W - GAP*(cols-1)) / cols, ch = (H - GAP*(rows-1)) / rows;
-
-  list.forEach((p, i) => {
-    const cx = L + (i % cols) * (cw + GAP);
-    const cy = y + Math.floor(i / cols) * (ch + GAP);
-    const pw = p.w || 4, ph = p.h || 3;
-    const s = Math.min(cw / pw, ch / ph);
-    const w = pw * s, h = ph * s;
-    doc.addImage(p.src, "JPEG", cx + (cw - w)/2, cy + (ch - h)/2, w, h);
-  });
-
-  doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(140);
-  doc.text("Joshua Hargrave \u00b7 Kiln Forming Workbook 2026", CX, FOOT, {align:"center"});
-  if(filename){ doc.setFontSize(7); doc.setTextColor(165);
-    doc.text(String(filename), CX, FOOT+11, {align:"center"}); }
+  const all = (photos || []).filter(p => p && p.src).slice(0, PH_MAX);
+  for(let start=0; start<all.length; start+=4){
+    const list = all.slice(start, start+4);
+    doc.addPage();
+    doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.setTextColor(20);
+    doc.text(all.length>4 ? `Photos (${Math.floor(start/4)+1} of ${Math.ceil(all.length/4)})` : "Photos", L, 50);
+    let y = 59; doc.setDrawColor(20); doc.setLineWidth(0.8); doc.line(L, y, R, y); y += 19;
+    const BOT = 752, W = R - L, H = BOT - y, GAP = 16;
+    const cols = list.length <= 2 ? 1 : 2;
+    const rows = list.length <= 1 ? 1 : 2;
+    const cw = (W - GAP*(cols-1)) / cols, ch = (H - GAP*(rows-1)) / rows;
+    list.forEach((p, i) => {
+      const cx = L + (i % cols) * (cw + GAP);
+      const cy = y + Math.floor(i / cols) * (ch + GAP);
+      const pw = p.w || 4, ph = p.h || 3;
+      const sc = Math.min(cw / pw, ch / ph);
+      const w = pw * sc, h = ph * sc;
+      doc.addImage(p.src, "JPEG", cx + (cw - w)/2, cy + (ch - h)/2, w, h);
+    });
+    doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(140);
+    doc.text("Joshua Hargrave \u00b7 Kiln Forming Workbook 2026", CX, FOOT, {align:"center"});
+    if(filename){ doc.setFontSize(7); doc.setTextColor(165);
+      doc.text(String(filename), CX, FOOT+11, {align:"center"}); }
+  }
 }
 
 /* ---------------- PDF export ---------------- */
@@ -1635,7 +1755,7 @@ function pdfData(){
       (inp("target")||{}).value||"",
       ((inp("hh")||{}).value||"0")+":"+String((inp("hm")||{}).value||"0").padStart(2,"0"),
       (inp("stage")||{}).value||"",
-      cell(".ramp .cell"), cell(".segt .cell"), cell(".cum .cell"), cell(".clock .cell")
+      cell(".ramp .cell"), cell(".segt .cell"), cell(".cum .cell"), (cell(".clock .full")||cell(".clock .cell"))
     ]);
   });
   const glass_rows=[];
@@ -1761,6 +1881,234 @@ function savePDF(){
   toast("Saved  "+name);
 }
 
+/* ---------------- short clock, top bar, row trimming ---------------- */
+let TOPAT = null;   // {cum, temp}: when the kiln first reaches top temperature
+function fmtShort(d){
+  if(!d || isNaN(d.getTime())) return "";
+  return d.toLocaleDateString([], {weekday:"short"})+" "+d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+}
+// show every filled segment row plus one empty one to type into
+function trimRows(){
+  let last=-1;
+  for(let i=0;i<N_ROWS;i++){
+    const any=["rate","target","hh","hm","stage"].some(k=>{ const el=q(k,i); return el && String(el.value).trim()!==""; });
+    if(any) last=i;
+  }
+  for(let i=0;i<N_ROWS;i++){ const tr=q("rate",i).closest("tr"); tr.hidden = i > last+1; }
+}
+function updateSumbar(total, n){
+  const base=startDateTime();
+  $("sb_total").textContent = n ? fmtDur(total) : "—";
+  $("sb_end").textContent = (n && base) ? fmtShort(new Date(base.getTime()+total*3600*1000)) : "—";
+  const proc=$("r_process").value, box=$("sb_top");
+  box.querySelector(".k").textContent = proc==="Vitrigraph" ? "Pull temp" : "Top temp";
+  const v=box.querySelector(".v");
+  box.classList.remove("past");
+  if(!TOPAT){ v.textContent="—"; return; }
+  if(!base){ v.textContent="set start"; return; }
+  const d=new Date(base.getTime()+TOPAT.cum*3600*1000);
+  v.textContent=fmtShort(d);
+  if(d.getTime()<=Date.now()) box.classList.add("past");
+}
+function jobSummary(){
+  const bits=[ $("m_name").value, $("m_kiln").value && ("Kiln "+$("m_kiln").value), $("m_prog").value && ("Program "+$("m_prog").value) ]
+    .filter(Boolean);
+  $("jf_sum").textContent = bits.length ? bits.join(" · ") : "name, phone, project, kiln, program";
+}
+
+const PAGE_KIND = "fusing";
+function pageSummary(){
+  return {brand:$("r_glass").value, thick:$("r_thk").value+" mm",
+          detail:[$("r_glass").value, $("r_process").value, $("r_thk").value+" mm"].join(" · ")};
+}
+/* ---------------- autosave + My firings (saved on this device) ----------------
+   My firings live in IndexedDB, which has room for photos. The firing you're working
+   on is kept there too (id "__current"), so a reload picks up where you left off.
+   Once a firing is in My firings, every change you make to it (notes after the firing,
+   more photos) saves back into that same firing. If IndexedDB isn't available, the
+   same calls fall back to localStorage. */
+// PAGE_KIND is set by each page ("casting" or "fusing"); both pages share one My firings list
+const KEY_CUR="kw-"+PAGE_KIND+"-current", KEY_HIST="kw-"+PAGE_KIND+"-history";
+const CUR_ID = PAGE_KIND==="casting" ? "__current" : "__current-"+PAGE_KIND;
+const PAGE_FOR = {casting:"firing-schedule.html", fusing:"fusing-schedule.html"};
+const KIND_LABEL = {casting:"Casting", fusing:"Fusing"};
+const isWip = id => typeof id==="string" && id.indexOf("__current")===0;
+let READY=false, _asT, CURRENT_ID=null, _warned=false;
+function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+const LS_STORE = {
+  all(){ return Promise.resolve((lsGet(KEY_HIST)||[]).concat(lsGet(KEY_CUR)?[Object.assign({id:CUR_ID},lsGet(KEY_CUR))]:[])); },
+  get(id){ return this.all().then(l=>l.find(r=>r.id===id)); },
+  put(e){
+    if(e.id===CUR_ID){ const c=Object.assign({},e); delete c.id; return lsSet(KEY_CUR,c)?Promise.resolve():Promise.reject(new Error("full")); }
+    const l=(lsGet(KEY_HIST)||[]).filter(r=>r.id!==e.id); l.unshift(e);
+    return lsSet(KEY_HIST,l)?Promise.resolve():Promise.reject(new Error("full"));
+  },
+  del(id){ if(id===CUR_ID){ try{localStorage.removeItem(KEY_CUR);}catch(e){} return Promise.resolve(); }
+    lsSet(KEY_HIST,(lsGet(KEY_HIST)||[]).filter(r=>r.id!==id)); return Promise.resolve(); }
+};
+const IDB_STORE = (()=>{
+  let p=null;
+  function open(){
+    if(p) return p;
+    p=new Promise((res,rej)=>{
+      try{
+        const r=indexedDB.open("kiln-workbook",1);
+        r.onupgradeneeded=()=>r.result.createObjectStore("firings",{keyPath:"id"});
+        r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
+      }catch(e){ rej(e); }
+    });
+    return p;
+  }
+  function run(mode, fn){
+    return open().then(db=>new Promise((res,rej)=>{
+      const t=db.transaction("firings",mode), req=fn(t.objectStore("firings"));
+      t.oncomplete=()=>res(req?req.result:undefined); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error);
+    }));
+  }
+  return { open, all:()=>run("readonly",s=>s.getAll()), get:id=>run("readonly",s=>s.get(id)),
+           put:e=>run("readwrite",s=>s.put(e)), del:id=>run("readwrite",s=>s.delete(id)) };
+})();
+let STORE = IDB_STORE;
+function storeReady(){
+  if(!window.indexedDB){ STORE=LS_STORE; return Promise.resolve(); }
+  return IDB_STORE.open().then(()=>{
+    // move anything saved by the earlier localStorage version across
+    const old=lsGet(KEY_HIST);
+    if(Array.isArray(old) && old.length){
+      return Promise.all(old.map(e=>IDB_STORE.put(e))).then(()=>{ try{localStorage.removeItem(KEY_HIST);}catch(e){} });
+    }
+  }).catch(()=>{ STORE=LS_STORE; });
+}
+function entryFields(){
+  const d=startDateTime();
+  return Object.assign({kind:PAGE_KIND, name:$("m_name").value||"Untitled",
+          start:(d?fmtClock(d):""), startMs:(d?d.getTime():0)}, pageSummary());
+}
+function warnFull(){ if(!_warned){ _warned=true; toast("This device is out of room, so the latest changes weren't saved"); } }
+function scheduleAutosave(){
+  if(!READY) return;
+  clearTimeout(_asT);
+  _asT=setTimeout(()=>{
+    const st=captureState(), now=Date.now();
+    STORE.put({id:CUR_ID, savedAt:now, linkId:CURRENT_ID, state:st}).catch(warnFull);
+    if(CURRENT_ID!=null){
+      STORE.get(CURRENT_ID).then(e=>{
+        if(!e) { CURRENT_ID=null; setStatusNote(); return; }
+        Object.assign(e, entryFields(), {updatedAt:now, state:st});
+        return STORE.put(e);
+      }).catch(warnFull);
+    }
+  },500);
+}
+function setStatusNote(savedAt){
+  const box=$("resume"), txt=$("resume_txt");
+  if(CURRENT_ID!=null){
+    txt.textContent=`This is "${$("m_name").value||"Untitled"}" in My firings. Notes and photos you add save to it.`;
+    box.hidden=false;
+  } else if(savedAt){
+    txt.textContent="Picked up where you left off ("+fmtShort(new Date(savedAt))+").";
+    box.hidden=false;
+  } else box.hidden=true;
+  updateSaveMenu();
+}
+function updateSaveMenu(){
+  const b=$("btn-tohist"); if(!b) return;
+  b.innerHTML = CURRENT_ID!=null
+    ? `Save a new copy to My firings<small>This firing already saves itself as you go</small>`
+    : `Save to My firings<small>Come back later to add notes and photos</small>`;
+}
+function restoreAutosave(){
+  return STORE.get(CUR_ID).then(rec=>{
+    if(!rec || !rec.state){
+      const old=lsGet(KEY_CUR);                     // earlier localStorage version
+      if(old && old.state) rec=old; else { setStatusNote(); return; }
+    }
+    applyState(rec.state); jobSummary();
+    CURRENT_ID = rec.linkId!=null ? rec.linkId : null;
+    setStatusNote(rec.savedAt);
+  }).catch(()=>setStatusNote());
+}
+function startFresh(){
+  READY=false; clearTimeout(_asT);
+  try{ localStorage.removeItem(KEY_CUR); }catch(e){}
+  STORE.del(CUR_ID).catch(()=>{}).then(()=>{ location.hash=""; location.reload(); });
+}
+function toggleSaveMenu(e){
+  if(e) e.stopPropagation();
+  const m=$("save-menu"), open=m.hidden;
+  updateSaveMenu();
+  m.hidden=!open; $("btn-save").setAttribute("aria-expanded", String(open));
+}
+function closeSaveMenu(){ $("save-menu").hidden=true; $("btn-save").setAttribute("aria-expanded","false"); }
+document.addEventListener("click", e=>{ const w=e.target.closest && e.target.closest(".save-wrap"); if(!w && $("save-menu")) closeSaveMenu(); });
+function esc(t){ return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function saveToHistory(){
+  closeSaveMenu();
+  const now=Date.now();
+  const entry=Object.assign({id:now, savedAt:now, updatedAt:now}, entryFields(), {state:captureState()});
+  STORE.put(entry).then(()=>{
+    CURRENT_ID=entry.id; setStatusNote(); scheduleAutosave();
+    toast("Saved to My firings");
+    if($("hist").open) renderHistory();
+  }).catch(()=>toast("Couldn't save: this device is out of room"));
+}
+function renderHistory(){
+  return STORE.all().then(all=>{
+    const list=all.filter(r=>!isWip(r.id)).sort((a,b)=>(b.startMs||b.savedAt)-(a.startMs||a.savedAt));
+    $("hist-list").innerHTML = list.length ? list.map(h=>{
+      const kind=h.kind||"casting", st=h.state||{}, ph=(st.photos||[]).length;
+      const notes=st.fields && st.fields.lg_notes && String(st.fields.lg_notes.v||"").trim();
+      const tag=[ph ? `${ph} photo${ph>1?"s":""}` : "no photos", notes ? "notes added" : "no notes yet"].join(" · ");
+      const what = h.detail || [h.brand, h.thick].filter(Boolean).join(" · ");
+      const isOpen = h.id===CURRENT_ID && kind===PAGE_KIND;
+      return `<li class="${isOpen?"on":""}"><div class="h-main"><b>${esc(h.name)}</b>`+
+        `<span><span class="h-kind">${esc(KIND_LABEL[kind]||kind)}</span> ${esc(what)}</span><span>Start ${esc(h.start||"not set")}</span>`+
+        `<span class="h-tag${notes?" done":""}">${esc(tag)}</span></div>`+
+        `<div class="h-act">${isOpen?`<span class="h-open">Open now</span>`:`<button type="button" class="print-btn" data-open="${h.id}" data-kind="${esc(kind)}">Open</button>`}`+
+        `<button type="button" class="reset-btn" data-del="${h.id}">Delete</button></div></li>`;
+    }).join("") : `<li class="h-empty">Nothing saved yet. Tap Save, then Save to My firings, before you start the kiln. Come back after it fires to add notes and photos.</li>`;
+  });
+}
+function openHistory(){
+  closeSaveMenu();
+  renderHistory().catch(()=>{});
+  const d=$("hist"); if(d.showModal) d.showModal(); else d.setAttribute("open","");
+}
+function closeHistory(){ const d=$("hist"); if(d.close) d.close(); else d.removeAttribute("open"); }
+document.addEventListener("click", e=>{
+  const o=e.target.closest && e.target.closest("[data-open]");
+  const x=e.target.closest && e.target.closest("[data-del]");
+  if(!o && !x) return;
+  if(o){
+    const kind=o.dataset.kind||"casting";
+    if(kind!==PAGE_KIND){ location.href=PAGE_FOR[kind]+"#open-"+o.dataset.open; return; }
+    openFiring(Number(o.dataset.open));
+  }
+  if(x){
+    if(x.dataset.armed!=="1"){ x.dataset.armed="1"; x.textContent="Tap again to delete"; return; }
+    const id=Number(x.dataset.del);
+    STORE.del(id).then(()=>{ if(id===CURRENT_ID){ CURRENT_ID=null; setStatusNote(); scheduleAutosave(); } renderHistory(); });
+  }
+});
+
+// load a saved firing into this page so you can add notes and photos to it
+function openFiring(id){
+  return STORE.get(id).then(h=>{
+    if(!h) { toast("That firing isn't saved on this device"); return; }
+    READY=false; applyState(h.state); jobSummary(); READY=true;
+    CURRENT_ID=h.id; setStatusNote(); scheduleAutosave(); closeHistory();
+    toast("Opened "+h.name);
+    const log=document.querySelector(".log-panel"); if(log && log.scrollIntoView) log.scrollIntoView({behavior:"smooth"});
+  });
+}
+// links from the home page or the other schedule page: #firings opens the list, #open-<id> opens one firing
+function handleHash(){
+  const h=location.hash||"";
+  if(h==="#firings") openHistory();
+  else if(h.indexOf("#open-")===0){ const id=Number(h.slice(6)); history.replaceState(null,"",location.pathname); if(id) openFiring(id); }
+}
+
 /* ---------------- init ---------------- */
 function init(){
   $("r_glass").innerHTML = GLASSES.map(g=>`<option>${g}</option>`).join("");
@@ -1788,6 +2136,13 @@ function init(){
 
   generate();        // populate the default recipe (Bullseye · Full fuse · 6 mm · Standard)
   restoreSnapshot(); // if this file is a saved snapshot, override the defaults with saved state
+  const after = ()=>{ READY = true; handleHash(); };
+  if(document.getElementById("snapshot-state")) after();
+  else storeReady().then(restoreAutosave).then(after, after);
+  ["input","change"].forEach(ev=>document.addEventListener(ev, scheduleAutosave));
+  ["m_artist","m_phone","m_name","m_kiln","m_prog"].forEach(id=>$(id).addEventListener("input", jobSummary));
+  jobSummary();
+  let _rz; window.addEventListener("resize", ()=>{ clearTimeout(_rz); _rz=setTimeout(recalc,150); });
 }
 document.addEventListener("DOMContentLoaded",init);
 </script>

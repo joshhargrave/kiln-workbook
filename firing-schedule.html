@@ -428,6 +428,7 @@
   .h-tag{font-size:12.5px;color:var(--h-orange)}
   .h-tag.done{color:var(--book)}
   .h-open{font-size:12.5px;color:var(--amber);align-self:center;padding:0 6px}
+  .h-kind{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--amber);margin-right:4px}
   @media print{.sumbar,.resume,.curve-legend .lg-total,dialog.hist,.save-menu{display:none !important}}
 </style>
 </head>
@@ -620,7 +621,7 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <dialog id="hist" class="hist">
   <div class="hist-head"><h2>My firings</h2><button type="button" class="reset-btn" onclick="closeHistory()">Close</button></div>
-  <p class="hist-note">Save a firing here before you start the kiln. Open it again after it fires to add notes and photos. Firings stay on this device only, and clearing your browser data removes them.</p>
+  <p class="hist-note">Save a firing here before you start the kiln. Open it again after it fires to add notes and photos. Casting and fusing firings share this list. They stay on this device only, and clearing your browser data removes them.</p>
   <ul id="hist-list" class="hist-list"></ul>
   <div class="hist-foot"><button type="button" class="print-btn" onclick="saveToHistory()">Save the current firing</button></div>
 </dialog>
@@ -2045,13 +2046,23 @@ function jobSummary(){
   $("jf_sum").textContent = bits.length ? bits.join(" · ") : "name, phone, project, kiln, program";
 }
 
+const PAGE_KIND = "casting";
+function pageSummary(){
+  const s=$("m_thick"), thick=s.selectedOptions[0]?s.selectedOptions[0].textContent:"";
+  return {brand:$("m_brand").value, thick, detail:[$("m_brand").value, thick].join(" · ")};
+}
 /* ---------------- autosave + My firings (saved on this device) ----------------
    My firings live in IndexedDB, which has room for photos. The firing you're working
    on is kept there too (id "__current"), so a reload picks up where you left off.
    Once a firing is in My firings, every change you make to it (notes after the firing,
    more photos) saves back into that same firing. If IndexedDB isn't available, the
    same calls fall back to localStorage. */
-const KEY_CUR="kw-casting-current", KEY_HIST="kw-casting-history", CUR_ID="__current";
+// PAGE_KIND is set by each page ("casting" or "fusing"); both pages share one My firings list
+const KEY_CUR="kw-"+PAGE_KIND+"-current", KEY_HIST="kw-"+PAGE_KIND+"-history";
+const CUR_ID = PAGE_KIND==="casting" ? "__current" : "__current-"+PAGE_KIND;
+const PAGE_FOR = {casting:"firing-schedule.html", fusing:"fusing-schedule.html"};
+const KIND_LABEL = {casting:"Casting", fusing:"Fusing"};
+const isWip = id => typeof id==="string" && id.indexOf("__current")===0;
 let READY=false, _asT, CURRENT_ID=null, _warned=false;
 function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
@@ -2099,10 +2110,10 @@ function storeReady(){
     }
   }).catch(()=>{ STORE=LS_STORE; });
 }
-function thickLabel(){ const s=$("m_thick"); return s.selectedOptions[0]?s.selectedOptions[0].textContent:""; }
 function entryFields(){
-  return {name:$("m_name").value||"Untitled", brand:$("m_brand").value, thick:thickLabel(),
-          start:(startDateTime()?fmtClock(startDateTime()):""), startMs:(startDateTime()?startDateTime().getTime():0)};
+  const d=startDateTime();
+  return Object.assign({kind:PAGE_KIND, name:$("m_name").value||"Untitled",
+          start:(d?fmtClock(d):""), startMs:(d?d.getTime():0)}, pageSummary());
 }
 function warnFull(){ if(!_warned){ _warned=true; toast("This device is out of room, so the latest changes weren't saved"); } }
 function scheduleAutosave(){
@@ -2165,7 +2176,7 @@ function esc(t){ return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;",
 function saveToHistory(){
   closeSaveMenu();
   const now=Date.now();
-  const entry=Object.assign({id:now, kind:"casting", savedAt:now, updatedAt:now}, entryFields(), {state:captureState()});
+  const entry=Object.assign({id:now, savedAt:now, updatedAt:now}, entryFields(), {state:captureState()});
   STORE.put(entry).then(()=>{
     CURRENT_ID=entry.id; setStatusNote(); scheduleAutosave();
     toast("Saved to My firings");
@@ -2174,16 +2185,17 @@ function saveToHistory(){
 }
 function renderHistory(){
   return STORE.all().then(all=>{
-    const list=all.filter(r=>r.id!==CUR_ID).sort((a,b)=>(b.startMs||b.savedAt)-(a.startMs||a.savedAt));
+    const list=all.filter(r=>!isWip(r.id)).sort((a,b)=>(b.startMs||b.savedAt)-(a.startMs||a.savedAt));
     $("hist-list").innerHTML = list.length ? list.map(h=>{
-      const st=h.state||{}, ph=(st.photos||[]).length;
+      const kind=h.kind||"casting", st=h.state||{}, ph=(st.photos||[]).length;
       const notes=st.fields && st.fields.lg_notes && String(st.fields.lg_notes.v||"").trim();
       const tag=[ph ? `${ph} photo${ph>1?"s":""}` : "no photos", notes ? "notes added" : "no notes yet"].join(" · ");
-      const isOpen = h.id===CURRENT_ID;
+      const what = h.detail || [h.brand, h.thick].filter(Boolean).join(" · ");
+      const isOpen = h.id===CURRENT_ID && kind===PAGE_KIND;
       return `<li class="${isOpen?"on":""}"><div class="h-main"><b>${esc(h.name)}</b>`+
-        `<span>${esc(h.brand)} · ${esc(h.thick)}</span><span>Start ${esc(h.start||"not set")}</span>`+
+        `<span><span class="h-kind">${esc(KIND_LABEL[kind]||kind)}</span> ${esc(what)}</span><span>Start ${esc(h.start||"not set")}</span>`+
         `<span class="h-tag${notes?" done":""}">${esc(tag)}</span></div>`+
-        `<div class="h-act">${isOpen?`<span class="h-open">Open now</span>`:`<button type="button" class="print-btn" data-open="${h.id}">Open</button>`}`+
+        `<div class="h-act">${isOpen?`<span class="h-open">Open now</span>`:`<button type="button" class="print-btn" data-open="${h.id}" data-kind="${esc(kind)}">Open</button>`}`+
         `<button type="button" class="reset-btn" data-del="${h.id}">Delete</button></div></li>`;
     }).join("") : `<li class="h-empty">Nothing saved yet. Tap Save, then Save to My firings, before you start the kiln. Come back after it fires to add notes and photos.</li>`;
   });
@@ -2199,13 +2211,9 @@ document.addEventListener("click", e=>{
   const x=e.target.closest && e.target.closest("[data-del]");
   if(!o && !x) return;
   if(o){
-    STORE.get(Number(o.dataset.open)).then(h=>{
-      if(!h) return;
-      READY=false; applyState(h.state); jobSummary(); READY=true;
-      CURRENT_ID=h.id; setStatusNote(); scheduleAutosave(); closeHistory();
-      toast("Opened "+h.name);
-      const log=document.querySelector(".log-panel"); if(log && log.scrollIntoView) log.scrollIntoView({behavior:"smooth"});
-    });
+    const kind=o.dataset.kind||"casting";
+    if(kind!==PAGE_KIND){ location.href=PAGE_FOR[kind]+"#open-"+o.dataset.open; return; }
+    openFiring(Number(o.dataset.open));
   }
   if(x){
     if(x.dataset.armed!=="1"){ x.dataset.armed="1"; x.textContent="Tap again to delete"; return; }
@@ -2213,6 +2221,23 @@ document.addEventListener("click", e=>{
     STORE.del(id).then(()=>{ if(id===CURRENT_ID){ CURRENT_ID=null; setStatusNote(); scheduleAutosave(); } renderHistory(); });
   }
 });
+
+// load a saved firing into this page so you can add notes and photos to it
+function openFiring(id){
+  return STORE.get(id).then(h=>{
+    if(!h) { toast("That firing isn't saved on this device"); return; }
+    READY=false; applyState(h.state); jobSummary(); READY=true;
+    CURRENT_ID=h.id; setStatusNote(); scheduleAutosave(); closeHistory();
+    toast("Opened "+h.name);
+    const log=document.querySelector(".log-panel"); if(log && log.scrollIntoView) log.scrollIntoView({behavior:"smooth"});
+  });
+}
+// links from the home page or the other schedule page: #firings opens the list, #open-<id> opens one firing
+function handleHash(){
+  const h=location.hash||"";
+  if(h==="#firings") openHistory();
+  else if(h.indexOf("#open-")===0){ const id=Number(h.slice(6)); history.replaceState(null,"",location.pathname); if(id) openFiring(id); }
+}
 
 /* ---------------- init ---------------- */
 function fillThicknessSelect(sel, defInch){
@@ -2249,7 +2274,7 @@ function init(){
   layoutTail();      // build the default cooling tail (anti-sucker on, Bullseye + thickness)
   recalc();
   restoreSnapshot();   // if this file is a saved snapshot, override defaults with saved state
-  const after = ()=>{ READY = true; if(location.hash==="#firings") openHistory(); };
+  const after = ()=>{ READY = true; handleHash(); };
   if(document.getElementById("snapshot-state")) after();
   else storeReady().then(restoreAutosave).then(after, after);
   ["input","change"].forEach(ev=>document.addEventListener(ev, scheduleAutosave));
