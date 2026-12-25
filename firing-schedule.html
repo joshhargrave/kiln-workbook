@@ -341,6 +341,94 @@
   @media(max-width:640px){ .photo-strip{grid-template-columns:repeat(2,1fr)} }
   @media print{ .photo-del,.photo-actions{display:none !important}
     .photo-strip{grid-template-columns:repeat(2,1fr)} }
+  /* ---- readability at the bench ---- */
+  :root{--ink-dim:#9ba1a9;--ink-faint:#7d838c}
+  .field label{font-size:11.5px}
+  .phead .hint{font-size:12px}
+  table.sched th{font-size:11px}
+  table.sched th .u{font-size:10px}
+  @media(max-width:640px){
+    input,select,textarea{font-size:16px}          /* 16px stops iPhone zooming in on tap */
+    body{padding:18px 14px 60px}
+    .panel{padding:16px 14px 18px}
+  }
+  /* ---- save menu ---- */
+  .save-wrap{position:relative;display:flex;flex:1 1 0}
+  .save-wrap .print-btn{flex:1 1 auto}
+  .save-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:250px;
+    background:var(--raised-2);border:1px solid var(--hairline-bright);border-radius:4px;padding:6px;
+    box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .save-menu button{display:block;width:100%;text-align:left;background:transparent;border:none;color:var(--ink);
+    font-family:"Space Grotesk",sans-serif;font-size:15px;padding:10px 10px;border-radius:3px;cursor:pointer}
+  .save-menu button:hover{background:var(--amber-fill);color:var(--amber)}
+  .save-menu small{display:block;font-size:12px;color:var(--ink-dim);margin-top:2px}
+  @media(max-width:640px){.save-menu{left:0;right:auto;width:100%}}
+  /* ---- summary bar ---- */
+  .sumbar{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+    background:var(--hairline);border:1px solid var(--hairline);border-radius:4px;overflow:hidden;margin:0 0 16px;
+    box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  .sumbar .sb{background:var(--raised);padding:9px 12px;min-width:0}
+  .sumbar{padding-top:env(safe-area-inset-top)}
+  .sumbar .k{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
+  .sumbar .v{display:block;font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sumbar .sb.next{box-shadow:inset 0 -3px 0 var(--h-yellow)}
+  .sumbar .sb.next .v{color:var(--h-yellow)}
+  .sumbar .sb.past .v{color:var(--ink-faint);text-decoration:line-through}
+  .sumbar .sb-foot{grid-column:1 / -1;background:var(--raised);padding:5px 12px 7px;font-size:12.5px;color:var(--ink-dim)}
+  .sumbar .sb-foot span{font-family:"JetBrains Mono",monospace;color:var(--ink)}
+  @media(max-width:480px){.sumbar .sb{padding:8px 8px}.sumbar .v{font-size:13.5px}.sumbar .k{font-size:10.5px}}
+  .dbl{display:grid;gap:4px}
+  .dbl-hint{margin:0;font-size:12.5px;color:var(--ink-dim)}
+  .anneal-note{margin:2px 0 0;font-size:13px;color:var(--h-yellow)}
+  .anneal-note[hidden]{display:none}
+  .seg-warn div+div{margin-top:6px}
+  .resume{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-dim);margin:-6px 0 16px}
+  .resume[hidden]{display:none}
+  /* ---- job details fold ---- */
+  .job-fold{margin-top:16px;border-top:1px solid var(--hairline);padding-top:12px}
+  .job-fold summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .job-fold summary::-webkit-details-marker{display:none}
+  .jf-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .jf-title::before{content:"+ ";color:var(--amber)}
+  .job-fold[open] .jf-title::before{content:"\2013 "}
+  .jf-sum{font-size:13px;color:var(--ink-dim)}
+  /* ---- segments on a phone: skip the in-between time columns ---- */
+  td.clock .short, th .short-lbl{display:none}
+  @media(max-width:640px){
+    table.sched{min-width:0;font-size:14px}
+    table.sched .xcol{display:none}
+    table.sched td.inp input{font-size:16px;padding:8px 6px}
+    table.sched th{padding:0 6px 8px}
+    table.sched td .cell{padding:3px 6px}
+    td.clock .full, th .full-lbl{display:none}
+    td.clock .short, th .short-lbl{display:inline}
+  }
+  /* ---- curve legend ---- */
+  .curve-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--ink-dim)}
+  .curve-legend b{color:var(--ink);font-weight:500;font-family:"JetBrains Mono",monospace;font-size:12.5px}
+  .lg-item{display:inline-flex;align-items:center;gap:6px}
+  .lg-dash{display:inline-block;width:16px;border-top:2px dashed}
+  .lg-total{margin-left:auto}
+  /* ---- My firings ---- */
+  dialog.hist{background:var(--raised);color:var(--ink);border:1px solid var(--hairline-bright);border-radius:6px;
+    width:min(560px, calc(100vw - 24px));max-height:80vh;padding:16px}
+  dialog.hist::backdrop{background:rgba(0,0,0,.6)}
+  .hist-head{display:flex;align-items:center;justify-content:space-between}
+  .hist-head h2{margin:0;font-size:17px}
+  .hist-note{font-size:13px;color:var(--ink-dim);margin:6px 0 12px}
+  .hist-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .hist-list li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--void);
+    border:1px solid var(--hairline);border-radius:4px;padding:10px 12px}
+  .h-main{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13.5px;color:var(--ink-dim)}
+  .h-main b{color:var(--ink);font-size:15px}
+  .h-act{display:flex;gap:6px;flex:0 0 auto}
+  .h-empty{color:var(--ink-dim);font-size:14px;justify-content:flex-start !important}
+  .hist-foot{margin-top:12px}
+  .hist-list li.on{border-color:var(--amber-line)}
+  .h-tag{font-size:12.5px;color:var(--h-orange)}
+  .h-tag.done{color:var(--book)}
+  .h-open{font-size:12.5px;color:var(--amber);align-self:center;padding:0 6px}
+  @media print{.sumbar,.resume,.curve-legend .lg-total,dialog.hist,.save-menu{display:none !important}}
 </style>
 </head>
 <body>
@@ -352,7 +440,7 @@
     <div class="title-block">
       <p class="eyebrow">Kiln Forming Workbook · Casting</p>
       <h1>Firing Schedule (for Casting)</h1>
-      <p class="sub">This tool creates a custom firing schedule based on the type and thickness of your glass. It's great for planning when you need to be there for the checks.</p>
+      <p class="sub">Pick your glass and how thick the casting is, then set when you're starting. It builds the schedule and tells you what time to close the lid, close the vents, and check the mold.</p>
     </div>
     <div class="header-actions">
       <div class="unit-toggle" role="group" aria-label="Temperature unit">
@@ -360,44 +448,63 @@
         <button type="button" id="unit-c" onclick="setUnit('C')">°C</button>
       </div>
       <div class="btn-row">
-        <button class="print-btn" id="btn-html" onclick="saveSnapshot()">Save HTML</button>
-        <button class="print-btn" id="btn-pdf" onclick="savePDF()">Save PDF to print</button>
+        <div class="save-wrap">
+          <button class="print-btn" id="btn-save" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleSaveMenu(event)">Save &#9662;</button>
+          <div class="save-menu" id="save-menu" hidden>
+            <button type="button" id="btn-tohist" onclick="saveToHistory()">Save to My firings<small>Come back later to add notes and photos</small></button>
+            <button type="button" id="btn-pdf" onclick="closeSaveMenu();savePDF()">Save PDF to print<small>Schedule and firing record</small></button>
+            <button type="button" id="btn-html" onclick="closeSaveMenu();saveSnapshot()">Save as a file<small>Opens later in any browser</small></button>
+          </div>
+        </div>
+        <button class="print-btn" type="button" onclick="openHistory()">My firings</button>
       </div>
     </div>
   </header>
 
-  <!-- job meta -->
+  <div class="sumbar" id="sumbar">
+    <div class="sb" id="sb_lid"><span class="k">Close lid</span><span class="v">&mdash;</span></div>
+    <div class="sb" id="sb_vent"><span class="k">Close vents</span><span class="v">&mdash;</span></div>
+    <div class="sb" id="sb_proc"><span class="k">Process check</span><span class="v">&mdash;</span></div>
+    <div class="sb-foot"><span id="sb_total">&mdash;</span> total &middot; ends <span id="sb_end">&mdash;</span></div>
+  </div>
+  <div class="resume" id="resume" hidden><span id="resume_txt"></span><button type="button" class="reset-btn" onclick="startFresh()">Start a new firing</button></div>
+
+  <!-- glass + start -->
   <div class="panel" style="margin-bottom:22px">
-    <div class="phead"><span class="n">00</span><h2>Job</h2></div>
+    <div class="phead"><span class="n">01</span><h2>Glass and start time</h2></div>
     <div class="job-rows">
-      <div class="meta-grid c2">
-        <div class="field"><label for="m_artist">Name</label><input id="m_artist" type="text" placeholder="—"></div>
-        <div class="field"><label for="m_phone">Phone</label><input id="m_phone" type="tel" placeholder="—"></div>
-      </div>
-      <div class="meta-grid c3">
-        <div class="field"><label for="m_name">Project name</label><input id="m_name" type="text" placeholder="Project 1" value="Project 1"></div>
-        <div class="field"><label for="m_kiln">Kiln #</label><input id="m_kiln" type="text" placeholder="—"></div>
-        <div class="field"><label for="m_prog">User program #</label><input id="m_prog" type="text" placeholder="—"></div>
-      </div>
       <div class="meta-grid c2">
         <div class="field"><label for="m_brand">Glass brand</label>
           <select id="m_brand"><option>Bullseye</option><option>Gaffer</option><option>Other</option></select></div>
         <div class="field"><label for="m_thick">Annealing thickness</label><select id="m_thick"></select></div>
       </div>
+      <div class="dbl">
+        <div class="field-check"><label class="chk-toggle"><input id="cfg_double" type="checkbox"><span>Anneal for twice this thickness</span></label></div>
+        <p class="dbl-hint">Bullseye's advice for a piece in a mold, or one that isn't flat and even: use the anneal for twice its thickest part.</p>
+        <p class="anneal-note" id="anneal_note" hidden></p>
+      </div>
+      <div class="start-row">
+        <div class="field"><label for="s_date">Start date</label><input id="s_date" type="date"></div>
+        <div class="field"><label for="s_hour">Hour (1&ndash;12)</label><input id="s_hour" type="text" inputmode="numeric" min="1" max="12" value="8"></div>
+        <div class="field"><label for="s_min">Minute</label><input id="s_min" type="text" inputmode="numeric" min="0" max="59" value="0"></div>
+        <div class="field"><label for="s_ampm">AM / PM</label><select id="s_ampm"><option>AM</option><option selected>PM</option></select></div>
+        <div class="field"><label for="s_delay">Delay (hrs)</label><input id="s_delay" type="text" inputmode="decimal" min="0" step="0.5" value="0"></div>
+      </div>
     </div>
-  </div>
-
-  <!-- start clock -->
-  <div class="panel" style="margin-bottom:22px">
-    <div class="phead"><span class="n">01</span><h2>Start time</h2>
-      <span class="hint">clock times below are figured from this</span></div>
-    <div class="start-row">
-      <div class="field"><label for="s_date">Start date</label><input id="s_date" type="date"></div>
-      <div class="field"><label for="s_hour">Hour (1–12)</label><input id="s_hour" type="text" inputmode="numeric" min="1" max="12" value="8"></div>
-      <div class="field"><label for="s_min">Minute</label><input id="s_min" type="text" inputmode="numeric" min="0" max="59" value="0"></div>
-      <div class="field"><label for="s_ampm">AM / PM</label><select id="s_ampm"><option>AM</option><option selected>PM</option></select></div>
-      <div class="field"><label for="s_delay">Delay (hrs)</label><input id="s_delay" type="text" inputmode="decimal" min="0" step="0.5" value="0"></div>
-    </div>
+    <details class="job-fold" id="job_fold">
+      <summary><span class="jf-title">Job details</span><span class="jf-sum" id="jf_sum">name, phone, project, kiln, program</span></summary>
+      <div class="job-rows" style="margin-top:12px">
+        <div class="meta-grid c2">
+          <div class="field"><label for="m_artist">Name</label><input id="m_artist" type="text" placeholder="&mdash;"></div>
+          <div class="field"><label for="m_phone">Phone</label><input id="m_phone" type="tel" placeholder="&mdash;"></div>
+        </div>
+        <div class="meta-grid c3">
+          <div class="field"><label for="m_name">Project name</label><input id="m_name" type="text" placeholder="Project 1" value="Project 1"></div>
+          <div class="field"><label for="m_kiln">Kiln #</label><input id="m_kiln" type="text" placeholder="&mdash;"></div>
+          <div class="field"><label for="m_prog">User program #</label><input id="m_prog" type="text" placeholder="&mdash;"></div>
+        </div>
+      </div>
+    </details>
   </div>
 
   <!-- checks & timing (with totals) -->
@@ -445,10 +552,10 @@
           <th>Target<span class="u">°<span class="u-lbl">F</span></span></th>
           <th>Hold<span class="u">hr</span></th>
           <th>Hold<span class="u">min</span></th>
-          <th>Ramp<span class="u">h:mm</span></th>
-          <th>Segment<span class="u">h:mm</span></th>
-          <th>Cumulative<span class="u">h:mm</span></th>
-          <th class="l">Segment Complete Time</th>
+          <th class="xcol">Ramp<span class="u">h:mm</span></th>
+          <th class="xcol">Segment<span class="u">h:mm</span></th>
+          <th class="xcol">Cumulative<span class="u">h:mm</span></th>
+          <th class="l"><span class="full-lbl">Segment Complete Time</span><span class="short-lbl">Done at</span></th>
         </tr></thead>
         <tbody id="segbody"></tbody>
       </table>
@@ -468,7 +575,7 @@
     <div class="phead"><span class="n">04</span><h2>Firing curve</h2>
       <span class="hint">temperature over cumulative time</span></div>
     <div class="curve-box"><svg class="curve" id="curve" viewBox="0 0 720 300" preserveAspectRatio="xMidYMid meet"></svg></div>
-    <div class="curve-axis-note"><span>0 h</span><span id="curve-xmax">— h</span></div>
+    <div class="curve-legend" id="curve-legend"></div>
   </div>
 
   <div class="panel log-panel" style="margin-top:22px">
@@ -492,14 +599,14 @@
     <div class="field"><label for="lg_notes">Notes on results: success / failure / ideas for next time</label>
       <textarea id="lg_notes" rows="3" placeholder=""></textarea></div>
       <div class="field photo-field">
-        <label>Photos<span class="photo-count" id="ph_count">0 / 4</span></label>
+        <label>Photos<span class="photo-count" id="ph_count">0 / 12</span></label>
         <div class="photo-strip" id="ph_strip"></div>
         <div class="photo-actions">
           <input type="file" id="ph_file" accept="image/jpeg,image/png" multiple
                  style="display:none" onchange="phPick(this)">
           <button type="button" class="print-btn" id="ph_add"
                   onclick="document.getElementById('ph_file').click()">Add photos</button>
-          <span class="photo-hint">jpeg or png &middot; page 2 of the pdf</span>
+          <span class="photo-hint">jpeg or png &middot; added at the end of the PDF</span>
         </div>
       </div>
   </div>
@@ -511,6 +618,12 @@
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="hist" class="hist">
+  <div class="hist-head"><h2>My firings</h2><button type="button" class="reset-btn" onclick="closeHistory()">Close</button></div>
+  <p class="hist-note">Save a firing here before you start the kiln. Open it again after it fires to add notes and photos. Firings stay on this device only, and clearing your browser data removes them.</p>
+  <ul id="hist-list" class="hist-list"></ul>
+  <div class="hist-foot"><button type="button" class="print-btn" onclick="saveToHistory()">Save the current firing</button></div>
+</dialog>
 
 <script id="pdflib-core">/** @license
  *
@@ -1010,6 +1123,7 @@ function fromF(f, kind){
   const n = Number(s);
   if(kind==="rate" && n>=AFAP_THRESHOLD) return s;  // AFAP sentinel (9999): show unchanged
   const out = UNIT==="F" ? n : (kind==="rate" ? n*5/9 : (n-32)*5/9);
+  if(kind==="rate" && out>0 && out<1) return String(Math.floor(out*100)/100);   // very slow anneal rates keep 2 decimals
   return String(Math.round(out));
 }
 // canonical F number -> display-unit number (unrounded, for plotting)
@@ -1093,9 +1207,9 @@ function buildRows(){
        <td class="inp"><input data-k="target" data-i="${i}" type="text" inputmode="decimal" value="${d.target}" placeholder="—"></td>
        <td class="inp"><input data-k="hh"     data-i="${i}" type="text" inputmode="decimal" value="${d.hh}"     placeholder="0"></td>
        <td class="inp"><input data-k="hm"     data-i="${i}" type="text" inputmode="decimal" value="${d.hm}"     placeholder="0"></td>
-       <td class="calc ramp"><span class="cell"></span></td>
-       <td class="calc segt"><span class="cell"></span></td>
-       <td class="calc cum"><span class="cell"></span></td>
+       <td class="calc ramp xcol"><span class="cell"></span></td>
+       <td class="calc segt xcol"><span class="cell"></span></td>
+       <td class="calc cum xcol"><span class="cell"></span></td>
        <td class="clock l"><span class="cell"></span></td>`;
     tb.appendChild(tr);
   }
@@ -1159,7 +1273,9 @@ function recalc(){
     }
     segCell.textContent = fmtHM(segT);
     cumCell.textContent = fmtHM(cum);
-    clkCell.textContent = base ? fmtClock(new Date(base.getTime()+cum*3600*1000)) : "—";
+    if(base){ const dd=new Date(base.getTime()+cum*3600*1000);
+      clkCell.innerHTML = `<span class="full">${fmtClock(dd)}</span><span class="short">${fmtShort(dd)}</span>`; }
+    else clkCell.textContent = "—";
 
     // track top temp + when we reach it (end of its ramp)
     if(target > maxTarget){ maxTarget = target; maxAtCum = cumBefore + rh; }
@@ -1178,6 +1294,9 @@ function recalc(){
   }
 
   renderChecks(rows.length ? maxAtCum : null, rows.length ? maxTarget : null);
+  trimRows();
+  updateSumbar(total, rows.length);
+  scheduleAutosave();
   paintBookCells();
   drawCurve(startTemp, rows.length ? maxTarget : 0, total);
 }
@@ -1215,8 +1334,11 @@ function crossTimeF(T){
 
 /* Update the three static check cards in place (text only, so the temp
    inputs keep focus while typing). procCum/procTemp come from recalc. */
+let CHK = {};
 function renderChecks(procCum, procTemp){
   const base = startDateTime();
+  CHK = {lid: crossTimeF(parseFloat($("cfg_lid").dataset.f)),
+         vent: crossTimeF(parseFloat($("cfg_vent").dataset.f)), proc: procCum};
   const set = (cardId, timeId, t)=>{
     const card=$(cardId), el=$(timeId);
     const has = t!=null && isFinite(t);
@@ -1230,13 +1352,23 @@ function renderChecks(procCum, procTemp){
 }
 
 /* ---------------- firing curve ---------------- */
+// round tick spacing: the smallest of these that keeps the grid to maxLines lines
+function niceStep(top, maxLines){
+  const steps=[50,100,200,250,500,1000,2000];
+  for(const st of steps){ if(Math.ceil(top/st)+1 <= maxLines) return st; }
+  return steps[steps.length-1];
+}
 function drawCurve(startTemp, maxTarget, total){
   const svg = $("curve");
-  const W=720, H=300, padL=54, padR=18, padT=16, padB=34;
+  // draw at the real on-screen width so text stays a readable size on a phone
+  const boxW = (svg.parentNode && svg.parentNode.getBoundingClientRect().width) || 720;
+  const W = Math.max(300, Math.round(boxW));
+  const narrow = W < 560;
+  const H = narrow ? 230 : 300;
+  const padL=46, padR=14, padT=12, padB=36;
   const plotW = W-padL-padR, plotH = H-padT-padB;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
-  // rebuild the point list from canonical Fahrenheit values (times match the table);
-  // temps are labelled in the display unit further below
   const pts = [[0, startTemp, -1]];
   let prevTemp = startTemp, cum = 0, chainBroken=false;
   for(let i=0;i<N_ROWS;i++){
@@ -1248,38 +1380,30 @@ function drawCurve(startTemp, maxTarget, total){
     const hh=parseFloat(document.querySelector(`input[data-k="hh"][data-i="${i}"]`).value)||0;
     const hm=parseFloat(document.querySelector(`input[data-k="hm"][data-i="${i}"]`).value)||0;
     const rh=rampHours(rateRaw,target,prevTemp);
-    cum+=rh; pts.push([cum,target,i]);          // end of ramp
+    cum+=rh; pts.push([cum,target,i]);
     const hold=hh+hm/60;
-    if(hold>0){ cum+=hold; pts.push([cum,target,i]); } // end of hold (flat)
+    if(hold>0){ cum+=hold; pts.push([cum,target,i]); }
     prevTemp=target;
   }
 
   const tMax = Math.max(total, 1);
-  const yMax = Math.max(maxTarget, startTemp, 1) * 1.24;   // headroom up top for marker labels
+  // round temperature ticks in the unit on screen (500s in F, 200s in C)
+  const dMax = Math.max(dispNum(maxTarget,"temp"), dispNum(startTemp,"temp"), 1);
+  const step = niceStep(dMax*1.04, narrow ? 5 : 8);
+  const yTop = Math.ceil((dMax*1.04)/step)*step;
   const X = t => padL + (t/tMax)*plotW;
-  const Y = v => padT + plotH - (v/yMax)*plotH;
+  const Yd = v => padT + plotH - (v/yTop)*plotH;          // v in display units
+  const Y = f => Yd(dispNum(f,"temp"));                    // f in canonical F
+  const font = 'font-family="JetBrains Mono, monospace"';
 
-  // heat gradient stops mapped to temperature bands
-  const grad = `
-    <linearGradient id="heat" x1="0" y1="${padT+plotH}" x2="0" y2="${padT}" gradientUnits="userSpaceOnUse">
-      <stop offset="0"    stop-color="var(--h-cold)"/>
-      <stop offset="0.42" stop-color="var(--h-red)"/>
-      <stop offset="0.66" stop-color="var(--h-orange)"/>
-      <stop offset="0.85" stop-color="var(--h-amber)"/>
-      <stop offset="1"    stop-color="var(--h-yellow)"/>
-    </linearGradient>`;
-
-  // gridlines
   let grid = "";
-  const yTicks = 4;
-  for(let k=0;k<=yTicks;k++){
-    const v = yMax*k/yTicks;
-    const y = Y(v);
+  for(let v=0; v<=yTop+1e-9; v+=step){
+    const y = Yd(v);
     grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="var(--hairline)" stroke-width="1"/>`;
-    grid += `<text x="${padL-8}" y="${(y+3.5).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-faint)">${dispTemp(v)}</text>`;
+    grid += `<text x="${padL-7}" y="${(y+4).toFixed(1)}" text-anchor="end" ${font} font-size="11" fill="var(--ink-dim)">${Math.round(v)}</text>`;
   }
   const base = startDateTime();
-  const xTicks = 4;
+  const xTicks = narrow ? 2 : 4;
   for(let k=0;k<=xTicks;k++){
     const t = tMax*k/xTicks, x=X(t);
     grid += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT+plotH}" stroke="var(--hairline)" stroke-width="1" opacity="0.5"/>`;
@@ -1287,65 +1411,68 @@ function drawCurve(startTemp, maxTarget, total){
     const xa = k===0 ? padL : (k===xTicks ? W-padR : x);
     if(base){
       const d = new Date(base.getTime()+t*3600*1000);
-      const wd = d.toLocaleDateString([], {weekday:"short"});
-      const tm = d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
-      grid += `<text x="${xa.toFixed(1)}" y="${padT+plotH+15}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-faint)">${wd}</text>`;
-      grid += `<text x="${xa.toFixed(1)}" y="${padT+plotH+25}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-faint)">${tm}</text>`;
+      grid += `<text x="${xa.toFixed(1)}" y="${padT+plotH+15}" text-anchor="${anchor}" ${font} font-size="11" fill="var(--ink-dim)">${d.toLocaleDateString([], {weekday:"short"})}</text>`;
+      grid += `<text x="${xa.toFixed(1)}" y="${padT+plotH+28}" text-anchor="${anchor}" ${font} font-size="11" fill="var(--ink-dim)">${d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"})}</text>`;
     } else {
-      grid += `<text x="${xa.toFixed(1)}" y="${padT+plotH+16}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-faint)">${t.toFixed(t<10?1:0)}h</text>`;
+      grid += `<text x="${xa.toFixed(1)}" y="${padT+plotH+16}" text-anchor="${anchor}" ${font} font-size="11" fill="var(--ink-dim)">${t.toFixed(t<10?1:0)} h</text>`;
     }
   }
 
-  // path
   let line="", area="";
   if(pts.length>1){
     const segCol = s => `hsl(${(18+(s>=0?s:0)*30)%360},58%,62%)`;
-    const yBase = Y(0).toFixed(1);
+    const yBase = (padT+plotH).toFixed(1);
     for(let li=1; li<pts.length; li++){ const A=pts[li-1], B=pts[li];
       const x1=X(A[0]).toFixed(1), y1=Y(A[1]).toFixed(1), x2=X(B[0]).toFixed(1), y2=Y(B[1]).toFixed(1);
-      area += `<polygon points="${x1},${y1} ${x2},${y2} ${x2},${yBase} ${x1},${yBase}" fill="${segCol(B[2])}" fill-opacity="0.3" stroke="none"/>`;
-      if(A[2]>=0 && A[2]!==B[2]) area += `<line x1="${x1}" y1="${yBase}" x2="${x1}" y2="${y1}" stroke="var(--void)" stroke-width="1.4"/>`;
-      line += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${segCol(B[2])}" stroke-width="2.4" stroke-linecap="round"/>`;
+      area += `<polygon points="${x1},${y1} ${x2},${y2} ${x2},${yBase} ${x1},${yBase}" fill="${segCol(B[2])}" fill-opacity="0.28" stroke="none"/>`;
+      line += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${segCol(B[2])}" stroke-width="2.6" stroke-linecap="round"/>`;
     }
-    // segment target dots
-    line += pts.filter((p,idx)=>idx>0).map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.2" fill="var(--void)" stroke="${segCol(p[2])}" stroke-width="1.4"/>`).join("");
+    line += pts.filter((p,idx)=>idx>0).map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.6" fill="var(--void)" stroke="${segCol(p[2])}" stroke-width="1.5"/>`).join("");
   }
+  const yLabel = `<text x="12" y="${padT+plotH/2}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" fill="var(--ink-dim)" transform="rotate(-90 12 ${padT+plotH/2})">°${UNIT}</text>`;
 
-  const yLabel = `<text x="14" y="${padT+plotH/2}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="var(--ink-faint)" transform="rotate(-90 14 ${padT+plotH/2})" letter-spacing="1">°${UNIT}</text>`;
-
-  // check-point markers (close lid, close vent + mold check, process check)
-  let marks="";
+  // check lines on the chart; their names and times go in the legend underneath,
+  // so no label ever sits on top of a line
+  let marks="", legend="";
   const markDefs = [
     {t: crossTimeF(parseFloat($("cfg_lid").dataset.f)),  name:"Close lid",     col:"var(--h-cold)"},
-    {t: crossTimeF(parseFloat($("cfg_vent").dataset.f)), name:"Close vent",    col:"var(--h-orange)"},
+    {t: crossTimeF(parseFloat($("cfg_vent").dataset.f)), name:"Close vents",   col:"var(--h-orange)"},
     {t: (maxTarget>0 ? crossTimeF(maxTarget) : null),    name:"Process check", col:"var(--h-yellow)"}
   ];
-  markDefs.forEach((m,idx)=>{
+  markDefs.forEach(m=>{
     if(m.t==null || !isFinite(m.t) || m.t>tMax+1e-9) return;
     const x=X(m.t);
-    const tstr = base
-      ? new Date(base.getTime()+m.t*3600*1000).toLocaleString([],{weekday:"short",hour:"numeric",minute:"2-digit"})
-      : fmtHM(m.t);
-    const nearRight = x > (padL + plotW*0.66);
-    const anchor = nearRight ? "end" : "start";
-    const tx = nearRight ? x-4 : x+4;
-    const ly = padT + 11 + idx*13;   // three distinct rows so labels never overlap
-    marks += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${(padT+plotH).toFixed(1)}" stroke="${m.col}" stroke-width="2" stroke-dasharray="5 4" opacity="0.9"/>`;
-    marks += `<text x="${tx.toFixed(1)}" y="${ly}" text-anchor="${anchor}" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700" fill="${m.col}">${m.name} ${tstr}</text>`;
+    const tstr = base ? fmtShort(new Date(base.getTime()+m.t*3600*1000)) : fmtHM(m.t)+" in";
+    marks += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${(padT+plotH).toFixed(1)}" stroke="${m.col}" stroke-width="2" stroke-dasharray="5 4" opacity="0.95"/>`;
+    legend += `<span class="lg-item"><span class="lg-dash" style="border-color:${m.col}"></span>${m.name} <b>${tstr}</b></span>`;
   });
+  legend += `<span class="lg-item lg-total">${tMax.toFixed(tMax<10?1:0)} h total</span>`;
 
-  svg.innerHTML = `<defs>${grad}</defs>${grid}${area}${line}${marks}${yLabel}`;
-  $("curve-xmax").textContent = tMax.toFixed(tMax<10?1:0)+" h";
+  svg.innerHTML = `${grid}${area}${line}${marks}${yLabel}`;
+  const lg = $("curve-legend"); if(lg) lg.innerHTML = legend;
 }
 
 /* ---------------- anneal reference ---------------- */
+let ANNEAL_NOTE = "";
 function lookupAnneal(brand, inch){
   const chart = ANNEAL[brand];
+  ANNEAL_NOTE = "";
   if(!chart) return null;
-  // round UP to next listed thickness; cap at max
-  let row = chart.find(r=>r[0] >= inch);
-  if(!row) row = chart[chart.length-1];
-  return row;
+  // round UP to the next listed thickness
+  const row = chart.find(r=>r[0] >= inch);
+  if(row) return row;
+  // thicker than the chart: carry on with the chart's own pattern. In both charts the
+  // soak grows 4 hrs per inch and the cooling rates slow with thickness squared
+  // (Bullseye's 4" to 8" rows are exactly a quarter of the rate).
+  const last = chart[chart.length-1], k = Math.pow(last[0]/inch, 2);
+  const r2 = x => Math.round(x*k*100)/100;
+  ANNEAL_NOTE = `${brand}'s chart stops at ${last[0]}". These rows carry on its pattern: 4 hrs of soak per inch, and rates slow with thickness squared.`;
+  return [inch, last[1], inch*4, r2(last[3]), last[4], r2(last[5]), last[6], r2(last[7]), last[8]];
+}
+// the thickness the anneal is figured for (doubled when the switch is on)
+function annealInch(){
+  const t = parseFloat($("m_thick").value);
+  return $("cfg_double") && $("cfg_double").checked ? t*2 : t;
 }
 
 /* ---------------- cooling tail layout ----------------
@@ -1362,8 +1489,10 @@ function segInput(kind,i){ return document.querySelector(`input[data-k="${kind}"
 // AFAP sentinel passes straight through.
 function progRate(r){
   if(r===9999 || isAFAP(String(r))) return 9999;
-  const f = Math.floor(r);
-  return f < 1 ? 1 : f;
+  if(r >= 1) return Math.floor(r);
+  // under 1°F/hr: keep the chart's rate (2 decimals, rounded down). Rounding up
+  // to 1 would cool thick work faster than the chart says.
+  return Math.max(0.01, Math.floor(r*100)/100);
 }
 function writeSeg(i, o){
   // temps/rates are canonical Fahrenheit; show exact in °F, rounded-converted in °C
@@ -1408,8 +1537,17 @@ function paintBookCells(){
     const f=parseFloat(el.dataset.f);
     if(!isNaN(f) && (f<50 || f>1700)) warns.push(`Seg ${i+1} (${dispTemp(f)})`);
   }
+  const slow=[];
+  for(let i=0;i<N_ROWS;i++){
+    const el=segInput("rate",i); if(!el) continue;
+    const f=parseFloat(el.dataset.f);
+    if(!isNaN(f) && f>0 && f<1) slow.push(`Seg ${i+1}`);
+  }
+  const msgs=[];
+  if(warns.length) msgs.push("\u26a0 Target looks off. Check for a typo: "+warns.join(", "));
+  if(slow.length) msgs.push(`\u26a0 ${slow.join(", ")} ${slow.length>1?"cool":"cools"} slower than 1\u00b0F/hr. If your controller won't take a rate under 1, don't round it up, since that cools faster than the chart. Instead, program small drops with holds that average out to the same rate.`);
   const w=$("seg-warn");
-  if(w){ if(warns.length){ w.textContent="\u26a0 Target looks off \u2014 check for a typo: "+warns.join(", "); w.style.display="block"; } else { w.textContent=""; w.style.display="none"; } }
+  if(w){ if(msgs.length){ w.innerHTML=msgs.map(m=>`<div>${esc(m)}</div>`).join(""); w.style.display="block"; } else { w.textContent=""; w.style.display="none"; } }
 }
 
 function resetToRecommended(){
@@ -1429,7 +1567,8 @@ function clearSeg(i){
 }
 function layoutTail(){
   const anti = $("cfg_anti").checked;
-  const row  = lookupAnneal($("m_brand").value, parseFloat($("m_thick").value));
+  const row  = lookupAnneal($("m_brand").value, annealInch());
+  showAnnealNote();
   if(!row){ recalc(); return; }   // "Other" / no chart: leave existing rows untouched
   const tail = [];
   if(anti) tail.push({rate:9999, target:1250, hh:2, hm:0});   // anti-sucker: AFAP → 1250, hold
@@ -1479,7 +1618,7 @@ function sumGlass(){
    so the schedule math and the °F/°C toggle stay correct on reopen. */
 const SNAP_FIELDS = ["m_name","m_kiln","m_prog","m_brand","m_thick","m_artist","m_phone",
   "s_date","s_hour","s_min","s_ampm","s_delay",
-  "cfg_lid","cfg_vent","cfg_afap","cfg_anti","lg_desc","lg_notes"];
+  "cfg_lid","cfg_vent","cfg_afap","cfg_anti","cfg_double","lg_desc","lg_notes"];
 
 function captureState(){
   const st = {unit:UNIT, fields:{}, segs:[], glass:[], photos:PHOTOS.slice()};
@@ -1576,7 +1715,9 @@ function buildSnapshotHTML(){
   // Snapshots don't carry the ~450KB PDF engine — drop it and its button so saved
   // files stay small. (Reopened snapshots keep Save HTML + Print; use those.)
   clone.querySelectorAll("#pdflib-core,#pdflib-autotable,#btn-pdf").forEach(n=>n.remove());
-  clone.querySelectorAll("#ph_strip").forEach(n=>{ n.innerHTML=""; });  // photos ride in the JSON state, not twice
+  clone.querySelectorAll("#ph_strip").forEach(n=>{ n.innerHTML=""; });
+  clone.querySelectorAll("#hist-list").forEach(n=>{ n.innerHTML=""; });
+  clone.querySelectorAll("#resume").forEach(n=>{ n.hidden=true; });  // photos ride in the JSON state, not twice
   const s=document.createElement("script");
   s.type="application/json"; s.id="snapshot-state";
   // \u003c keeps any "<" in notes from prematurely closing the script tag
@@ -1612,7 +1753,7 @@ function saveSnapshot(){
    Files are read locally, shrunk through a canvas and held as JPEG data URLs.
    Nothing is uploaded anywhere. They ride along in the saved HTML snapshot and
    print on their own page at the end of the PDF. */
-const PH_MAX = 4, PH_EDGE = 1600, PH_QUALITY = 0.82;
+const PH_MAX = 12, PH_EDGE = 1400, PH_QUALITY = 0.8;
 let PHOTOS = [];   // [{src, w, h}]
 
 function phIsHeic(file){
@@ -1650,6 +1791,7 @@ function phRender(){
   ).join("");
   const c = $("ph_count"); if(c) c.textContent = PHOTOS.length + " / " + PH_MAX;
   const b = $("ph_add");   if(b) b.disabled = PHOTOS.length >= PH_MAX;
+  scheduleAutosave();
 }
 
 async function phPick(input){
@@ -1677,31 +1819,30 @@ document.addEventListener("click", function(e){
 
 /* page 2 of the PDF: up to four photos, sized to fill without distorting */
 function pdfPhotoPage(doc, photos, L, R, CX, FOOT, filename){
-  const list = (photos || []).filter(p => p && p.src).slice(0, PH_MAX);
-  if(!list.length) return;
-  doc.addPage();
-  doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.setTextColor(20);
-  doc.text("Photos", L, 50);
-  let y = 59; doc.setDrawColor(20); doc.setLineWidth(0.8); doc.line(L, y, R, y); y += 19;
-
-  const BOT = 752, W = R - L, H = BOT - y, GAP = 16;
-  const cols = list.length <= 2 ? 1 : 2;
-  const rows = list.length <= 1 ? 1 : 2;
-  const cw = (W - GAP*(cols-1)) / cols, ch = (H - GAP*(rows-1)) / rows;
-
-  list.forEach((p, i) => {
-    const cx = L + (i % cols) * (cw + GAP);
-    const cy = y + Math.floor(i / cols) * (ch + GAP);
-    const pw = p.w || 4, ph = p.h || 3;
-    const s = Math.min(cw / pw, ch / ph);
-    const w = pw * s, h = ph * s;
-    doc.addImage(p.src, "JPEG", cx + (cw - w)/2, cy + (ch - h)/2, w, h);
-  });
-
-  doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(140);
-  doc.text("Joshua Hargrave \u00b7 Kiln Forming Workbook 2026", CX, FOOT, {align:"center"});
-  if(filename){ doc.setFontSize(7); doc.setTextColor(165);
-    doc.text(String(filename), CX, FOOT+11, {align:"center"}); }
+  const all = (photos || []).filter(p => p && p.src).slice(0, PH_MAX);
+  for(let start=0; start<all.length; start+=4){
+    const list = all.slice(start, start+4);
+    doc.addPage();
+    doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.setTextColor(20);
+    doc.text(all.length>4 ? `Photos (${Math.floor(start/4)+1} of ${Math.ceil(all.length/4)})` : "Photos", L, 50);
+    let y = 59; doc.setDrawColor(20); doc.setLineWidth(0.8); doc.line(L, y, R, y); y += 19;
+    const BOT = 752, W = R - L, H = BOT - y, GAP = 16;
+    const cols = list.length <= 2 ? 1 : 2;
+    const rows = list.length <= 1 ? 1 : 2;
+    const cw = (W - GAP*(cols-1)) / cols, ch = (H - GAP*(rows-1)) / rows;
+    list.forEach((p, i) => {
+      const cx = L + (i % cols) * (cw + GAP);
+      const cy = y + Math.floor(i / cols) * (ch + GAP);
+      const pw = p.w || 4, ph = p.h || 3;
+      const sc = Math.min(cw / pw, ch / ph);
+      const w = pw * sc, h = ph * sc;
+      doc.addImage(p.src, "JPEG", cx + (cw - w)/2, cy + (ch - h)/2, w, h);
+    });
+    doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(140);
+    doc.text("Joshua Hargrave \u00b7 Kiln Forming Workbook 2026", CX, FOOT, {align:"center"});
+    if(filename){ doc.setFontSize(7); doc.setTextColor(165);
+      doc.text(String(filename), CX, FOOT+11, {align:"center"}); }
+  }
 }
 
 /* ---------------- PDF export ----------------
@@ -1723,7 +1864,7 @@ function pdfData(){
       afap?"AFAP":rate,
       (inp("target")||{}).value||"",
       ((inp("hh")||{}).value||"0")+":"+String((inp("hm")||{}).value||"0").padStart(2,"0"),
-      cell(".ramp .cell"), cell(".segt .cell"), cell(".cum .cell"), cell(".clock .cell")
+      cell(".ramp .cell"), cell(".segt .cell"), cell(".cum .cell"), (cell(".clock .full")||cell(".clock .cell"))
     ]);
   });
   const glass=[];
@@ -1737,7 +1878,7 @@ function pdfData(){
   return {
     unit:UNIT, name:val("m_name"), kiln:val("m_kiln"), prog:val("m_prog"),
     brand:val("m_brand"),
-    thick: thickSel&&thickSel.selectedOptions[0]?thickSel.selectedOptions[0].textContent:"",
+    thick: (thickSel&&thickSel.selectedOptions[0]?thickSel.selectedOptions[0].textContent:"") + ($("cfg_double").checked ? `, annealed as ${annealInch()}"` : ""),
     artist:val("m_artist"), phone:val("m_phone"), filename:snapBaseName()+".pdf",
     start: d?fmtClock(d):"",
     total: ($("r_total")||{}).textContent||"", end:($("r_end")||{}).textContent||"",
@@ -1856,6 +1997,223 @@ function savePDF(){
   toast("Saved  "+name);
 }
 
+/* ---------------- anneal notes ---------------- */
+function showAnnealNote(){
+  const el=$("anneal_note"); if(!el) return;
+  const bits=[];
+  if($("cfg_double").checked){
+    const t=parseFloat($("m_thick").value);
+    bits.push(`Annealing as ${t*2}" (${Math.round(t*2*25)} mm).`);
+  }
+  if(ANNEAL_NOTE) bits.push(ANNEAL_NOTE);
+  el.textContent=bits.join(" "); el.hidden=!bits.length;
+}
+/* ---------------- short clock, summary bar, row trimming ---------------- */
+function fmtShort(d){
+  if(!d || isNaN(d.getTime())) return "";
+  return d.toLocaleDateString([], {weekday:"short"})+" "+d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+}
+// show every filled segment row plus one empty one to type into
+function trimRows(){
+  let last=-1;
+  for(let i=0;i<N_ROWS;i++){
+    const any=["rate","target","hh","hm"].some(k=>{ const el=segInput(k,i); return el && String(el.value).trim()!==""; });
+    if(any) last=i;
+  }
+  for(let i=0;i<N_ROWS;i++){ const tr=segInput("rate",i).closest("tr"); tr.hidden = i > last+1; }
+}
+function updateSumbar(total, n){
+  const base=startDateTime();
+  $("sb_total").textContent = n ? fmtDur(total) : "—";
+  $("sb_end").textContent = (n && base) ? fmtShort(new Date(base.getTime()+total*3600*1000)) : "—";
+  // all three checks; the next one coming up is lit, ones already passed are dimmed
+  const now=Date.now(); let lit=false;
+  [["sb_lid",CHK.lid],["sb_vent",CHK.vent],["sb_proc",CHK.proc]].forEach(([id,t])=>{
+    const box=$(id), v=box.querySelector(".v");
+    box.classList.remove("next","past");
+    if(t==null || !isFinite(t)){ v.textContent="not reached"; return; }
+    if(!base){ v.textContent="set start"; return; }
+    const d=new Date(base.getTime()+t*3600*1000);
+    v.textContent=fmtShort(d);
+    if(d.getTime()<=now) box.classList.add("past");
+    else if(!lit){ box.classList.add("next"); lit=true; }
+  });
+}
+function jobSummary(){
+  const bits=[ $("m_name").value, $("m_kiln").value && ("Kiln "+$("m_kiln").value), $("m_prog").value && ("Program "+$("m_prog").value) ]
+    .filter(Boolean);
+  $("jf_sum").textContent = bits.length ? bits.join(" · ") : "name, phone, project, kiln, program";
+}
+
+/* ---------------- autosave + My firings (saved on this device) ----------------
+   My firings live in IndexedDB, which has room for photos. The firing you're working
+   on is kept there too (id "__current"), so a reload picks up where you left off.
+   Once a firing is in My firings, every change you make to it (notes after the firing,
+   more photos) saves back into that same firing. If IndexedDB isn't available, the
+   same calls fall back to localStorage. */
+const KEY_CUR="kw-casting-current", KEY_HIST="kw-casting-history", CUR_ID="__current";
+let READY=false, _asT, CURRENT_ID=null, _warned=false;
+function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+const LS_STORE = {
+  all(){ return Promise.resolve((lsGet(KEY_HIST)||[]).concat(lsGet(KEY_CUR)?[Object.assign({id:CUR_ID},lsGet(KEY_CUR))]:[])); },
+  get(id){ return this.all().then(l=>l.find(r=>r.id===id)); },
+  put(e){
+    if(e.id===CUR_ID){ const c=Object.assign({},e); delete c.id; return lsSet(KEY_CUR,c)?Promise.resolve():Promise.reject(new Error("full")); }
+    const l=(lsGet(KEY_HIST)||[]).filter(r=>r.id!==e.id); l.unshift(e);
+    return lsSet(KEY_HIST,l)?Promise.resolve():Promise.reject(new Error("full"));
+  },
+  del(id){ if(id===CUR_ID){ try{localStorage.removeItem(KEY_CUR);}catch(e){} return Promise.resolve(); }
+    lsSet(KEY_HIST,(lsGet(KEY_HIST)||[]).filter(r=>r.id!==id)); return Promise.resolve(); }
+};
+const IDB_STORE = (()=>{
+  let p=null;
+  function open(){
+    if(p) return p;
+    p=new Promise((res,rej)=>{
+      try{
+        const r=indexedDB.open("kiln-workbook",1);
+        r.onupgradeneeded=()=>r.result.createObjectStore("firings",{keyPath:"id"});
+        r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
+      }catch(e){ rej(e); }
+    });
+    return p;
+  }
+  function run(mode, fn){
+    return open().then(db=>new Promise((res,rej)=>{
+      const t=db.transaction("firings",mode), req=fn(t.objectStore("firings"));
+      t.oncomplete=()=>res(req?req.result:undefined); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error);
+    }));
+  }
+  return { open, all:()=>run("readonly",s=>s.getAll()), get:id=>run("readonly",s=>s.get(id)),
+           put:e=>run("readwrite",s=>s.put(e)), del:id=>run("readwrite",s=>s.delete(id)) };
+})();
+let STORE = IDB_STORE;
+function storeReady(){
+  if(!window.indexedDB){ STORE=LS_STORE; return Promise.resolve(); }
+  return IDB_STORE.open().then(()=>{
+    // move anything saved by the earlier localStorage version across
+    const old=lsGet(KEY_HIST);
+    if(Array.isArray(old) && old.length){
+      return Promise.all(old.map(e=>IDB_STORE.put(e))).then(()=>{ try{localStorage.removeItem(KEY_HIST);}catch(e){} });
+    }
+  }).catch(()=>{ STORE=LS_STORE; });
+}
+function thickLabel(){ const s=$("m_thick"); return s.selectedOptions[0]?s.selectedOptions[0].textContent:""; }
+function entryFields(){
+  return {name:$("m_name").value||"Untitled", brand:$("m_brand").value, thick:thickLabel(),
+          start:(startDateTime()?fmtClock(startDateTime()):""), startMs:(startDateTime()?startDateTime().getTime():0)};
+}
+function warnFull(){ if(!_warned){ _warned=true; toast("This device is out of room, so the latest changes weren't saved"); } }
+function scheduleAutosave(){
+  if(!READY) return;
+  clearTimeout(_asT);
+  _asT=setTimeout(()=>{
+    const st=captureState(), now=Date.now();
+    STORE.put({id:CUR_ID, savedAt:now, linkId:CURRENT_ID, state:st}).catch(warnFull);
+    if(CURRENT_ID!=null){
+      STORE.get(CURRENT_ID).then(e=>{
+        if(!e) { CURRENT_ID=null; setStatusNote(); return; }
+        Object.assign(e, entryFields(), {updatedAt:now, state:st});
+        return STORE.put(e);
+      }).catch(warnFull);
+    }
+  },500);
+}
+function setStatusNote(savedAt){
+  const box=$("resume"), txt=$("resume_txt");
+  if(CURRENT_ID!=null){
+    txt.textContent=`This is "${$("m_name").value||"Untitled"}" in My firings. Notes and photos you add save to it.`;
+    box.hidden=false;
+  } else if(savedAt){
+    txt.textContent="Picked up where you left off ("+fmtShort(new Date(savedAt))+").";
+    box.hidden=false;
+  } else box.hidden=true;
+  updateSaveMenu();
+}
+function updateSaveMenu(){
+  const b=$("btn-tohist"); if(!b) return;
+  b.innerHTML = CURRENT_ID!=null
+    ? `Save a new copy to My firings<small>This firing already saves itself as you go</small>`
+    : `Save to My firings<small>Come back later to add notes and photos</small>`;
+}
+function restoreAutosave(){
+  return STORE.get(CUR_ID).then(rec=>{
+    if(!rec || !rec.state){
+      const old=lsGet(KEY_CUR);                     // earlier localStorage version
+      if(old && old.state) rec=old; else { setStatusNote(); return; }
+    }
+    applyState(rec.state); jobSummary();
+    CURRENT_ID = rec.linkId!=null ? rec.linkId : null;
+    setStatusNote(rec.savedAt);
+  }).catch(()=>setStatusNote());
+}
+function startFresh(){
+  READY=false; clearTimeout(_asT);
+  try{ localStorage.removeItem(KEY_CUR); }catch(e){}
+  STORE.del(CUR_ID).catch(()=>{}).then(()=>{ location.hash=""; location.reload(); });
+}
+function toggleSaveMenu(e){
+  if(e) e.stopPropagation();
+  const m=$("save-menu"), open=m.hidden;
+  updateSaveMenu();
+  m.hidden=!open; $("btn-save").setAttribute("aria-expanded", String(open));
+}
+function closeSaveMenu(){ $("save-menu").hidden=true; $("btn-save").setAttribute("aria-expanded","false"); }
+document.addEventListener("click", e=>{ const w=e.target.closest && e.target.closest(".save-wrap"); if(!w && $("save-menu")) closeSaveMenu(); });
+function esc(t){ return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function saveToHistory(){
+  closeSaveMenu();
+  const now=Date.now();
+  const entry=Object.assign({id:now, kind:"casting", savedAt:now, updatedAt:now}, entryFields(), {state:captureState()});
+  STORE.put(entry).then(()=>{
+    CURRENT_ID=entry.id; setStatusNote(); scheduleAutosave();
+    toast("Saved to My firings");
+    if($("hist").open) renderHistory();
+  }).catch(()=>toast("Couldn't save: this device is out of room"));
+}
+function renderHistory(){
+  return STORE.all().then(all=>{
+    const list=all.filter(r=>r.id!==CUR_ID).sort((a,b)=>(b.startMs||b.savedAt)-(a.startMs||a.savedAt));
+    $("hist-list").innerHTML = list.length ? list.map(h=>{
+      const st=h.state||{}, ph=(st.photos||[]).length;
+      const notes=st.fields && st.fields.lg_notes && String(st.fields.lg_notes.v||"").trim();
+      const tag=[ph ? `${ph} photo${ph>1?"s":""}` : "no photos", notes ? "notes added" : "no notes yet"].join(" · ");
+      const isOpen = h.id===CURRENT_ID;
+      return `<li class="${isOpen?"on":""}"><div class="h-main"><b>${esc(h.name)}</b>`+
+        `<span>${esc(h.brand)} · ${esc(h.thick)}</span><span>Start ${esc(h.start||"not set")}</span>`+
+        `<span class="h-tag${notes?" done":""}">${esc(tag)}</span></div>`+
+        `<div class="h-act">${isOpen?`<span class="h-open">Open now</span>`:`<button type="button" class="print-btn" data-open="${h.id}">Open</button>`}`+
+        `<button type="button" class="reset-btn" data-del="${h.id}">Delete</button></div></li>`;
+    }).join("") : `<li class="h-empty">Nothing saved yet. Tap Save, then Save to My firings, before you start the kiln. Come back after it fires to add notes and photos.</li>`;
+  });
+}
+function openHistory(){
+  closeSaveMenu();
+  renderHistory().catch(()=>{});
+  const d=$("hist"); if(d.showModal) d.showModal(); else d.setAttribute("open","");
+}
+function closeHistory(){ const d=$("hist"); if(d.close) d.close(); else d.removeAttribute("open"); }
+document.addEventListener("click", e=>{
+  const o=e.target.closest && e.target.closest("[data-open]");
+  const x=e.target.closest && e.target.closest("[data-del]");
+  if(!o && !x) return;
+  if(o){
+    STORE.get(Number(o.dataset.open)).then(h=>{
+      if(!h) return;
+      READY=false; applyState(h.state); jobSummary(); READY=true;
+      CURRENT_ID=h.id; setStatusNote(); scheduleAutosave(); closeHistory();
+      toast("Opened "+h.name);
+      const log=document.querySelector(".log-panel"); if(log && log.scrollIntoView) log.scrollIntoView({behavior:"smooth"});
+    });
+  }
+  if(x){
+    if(x.dataset.armed!=="1"){ x.dataset.armed="1"; x.textContent="Tap again to delete"; return; }
+    const id=Number(x.dataset.del);
+    STORE.del(id).then(()=>{ if(id===CURRENT_ID){ CURRENT_ID=null; setStatusNote(); scheduleAutosave(); } renderHistory(); });
+  }
+});
+
 /* ---------------- init ---------------- */
 function fillThicknessSelect(sel, defInch){
   sel.innerHTML = THICKNESSES.map(t=>`<option value="${t[1]}">${t[0]}</option>`).join("");
@@ -1884,12 +2242,20 @@ function init(){
   // Glass brand + annealing thickness (Job panel) drive the cooling tail.
   $("m_brand").addEventListener("change",layoutTail);
   $("m_thick").addEventListener("change",layoutTail);
+  $("cfg_double").addEventListener("change",layoutTail);
   // anti-sucker toggle re-lays the cooling tail
   $("cfg_anti").addEventListener("change",layoutTail);
 
   layoutTail();      // build the default cooling tail (anti-sucker on, Bullseye + thickness)
   recalc();
   restoreSnapshot();   // if this file is a saved snapshot, override defaults with saved state
+  const after = ()=>{ READY = true; if(location.hash==="#firings") openHistory(); };
+  if(document.getElementById("snapshot-state")) after();
+  else storeReady().then(restoreAutosave).then(after, after);
+  ["input","change"].forEach(ev=>document.addEventListener(ev, scheduleAutosave));
+  ["m_artist","m_phone","m_name","m_kiln","m_prog"].forEach(id=>$(id).addEventListener("input", jobSummary));
+  jobSummary();
+  let _rz; window.addEventListener("resize", ()=>{ clearTimeout(_rz); _rz=setTimeout(recalc,150); });
 }
 document.addEventListener("DOMContentLoaded",init);
 </script>

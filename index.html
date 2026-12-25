@@ -20,7 +20,7 @@
   :root{
     --void:#141619; --raised:#1d2025; --raised-2:#22262c;
     --hairline:#2c3037; --hairline-bright:#3a4049;
-    --ink:#e8e6e1; --ink-dim:#8b9099; --ink-faint:#5f656d;
+    --ink:#e8e6e1; --ink-dim:#9ba1a9; --ink-faint:#7d838c;
     --amber:#ffb040; --amber-fill:rgba(255,176,64,0.09); --amber-line:rgba(255,176,64,0.35);
     --h-cold:#5b7089; --h-red:#b23a2e; --h-orange:#e8621f; --h-amber:#f5a623; --h-yellow:#ffd76a;
   }
@@ -107,6 +107,26 @@
   .save-grid[data-active="android"] .save-col[data-os="android"],
   .save-grid[data-active="desktop"] .save-col[data-os="desktop"]{
     opacity:1;border-color:var(--amber-line);background:var(--amber-fill)}
+
+  /* --- compact tool list --- */
+  .tools{display:grid;grid-template-columns:1fr;gap:8px}
+  @media(min-width:720px){.tools{grid-template-columns:1fr 1fr}}
+  .tool{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;
+    text-decoration:none;color:inherit;background:var(--raised);border:1px solid var(--hairline);
+    border-left:3px solid var(--h-orange);border-radius:5px;padding:12px 14px;min-height:56px;
+    transition:border-color .16s,background .16s}
+  .tool:hover{border-color:var(--amber-line);background:var(--raised-2)}
+  .tool:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .tool-name{font-size:16px;font-weight:600;letter-spacing:-0.01em;grid-column:1}
+  .tool-desc{font-size:13.5px;color:var(--ink-dim);line-height:1.4;grid-column:1;margin-top:2px}
+  .chev{grid-column:2;grid-row:1 / span 2;font-size:22px;color:var(--ink-faint)}
+  details.fold > summary{list-style:none;cursor:pointer}
+  details.fold > summary::-webkit-details-marker{display:none}
+  details.fold > summary h2::before{content:"+ ";color:var(--amber)}
+  details.fold[open] > summary h2::before{content:"\2013 "}
+  .fold-hint{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-faint)}
+  .group{margin-bottom:26px}
+  .hero{margin-bottom:30px}
 </style>
 </head>
 <body>
@@ -119,73 +139,45 @@
   </header>
 
   <section class="group">
-    <div class="group-head"><h2>Schedules</h2></div>
-    <div class="cards">
-      <a class="card live" href="firing-schedule.html">
-        <div class="card-top"><h3>Firing Schedule (for Casting)</h3><span class="tag open">Open</span></div>
-        <p>This tool creates a custom firing schedule based on the type and thickness of your glass. It's great for planning when you need to be there for the checks.</p>
-      </a>
-      <a class="card live" href="fusing-schedule.html">
-        <div class="card-top"><h3>Fusing Schedules</h3><span class="tag open">Open</span></div>
-        <p>Generates a slump, tack, contour, full fuse, fire polish, or dropout schedule from glass, process, and thickness. Not for casting.</p>
-      </a>
+    <div class="group-head"><h2>Firing schedules</h2></div>
+    <div class="tools">
+      <a class="tool" href="firing-schedule.html"><span class="tool-name">Casting schedule</span><span class="tool-desc">Kiln casting in a mold. Shows when to be there for each check.</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
+      <a class="tool" href="firing-schedule.html#firings"><span class="tool-name">My firings</span><span class="tool-desc">Castings you've saved. Open one after it fires to add notes and photos.</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
+      <a class="tool" href="fusing-schedule.html"><span class="tool-name">Fusing schedule</span><span class="tool-desc">Slump, tack, contour, full fuse, fire polish, dropout, and vitrigraph.</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
     </div>
   </section>
 
   <section class="group">
-    <div class="group-head"><h2>Molds &amp; glass</h2></div>
-    <div class="cards">
-      <a class="card live" href="investment-calculator.html">
-        <div class="card-top"><h3>Investment Calculator (hand-built layers)</h3><span class="tag open">Open</span></div>
-        <p>Calculates how much water/plaster/silica for each layer of a hand-built mold. Not for poured molds.</p>
-      </a>
-      <a class="card live" href="poured-mold.html">
-        <div class="card-top"><h3>Investment Calculator (poured mold)</h3><span class="tag open">Open</span></div>
-        <p>Calculates how much water/plaster/silica for a poured mold. Not for hand-built layers.</p>
-      </a>
-      <a class="card live" href="glass-calculator.html">
-        <div class="card-top"><h3>Glass Calculator</h3><span class="tag open">Open</span></div>
-        <p>How much glass is needed for your casting based on water weight, in grams and pounds, for Bullseye or Gaffer, with a flowerpot allowance.</p>
-      </a>
-      <a class="card live" href="investment-ratio.html">
-        <div class="card-top"><h3>Investment Ratio</h3><span class="tag open">Open</span></div>
-        <p>Water, plaster, and silica weights by investment volume, for the 1:1.75 and 1:2 mixes.</p>
-      </a>
-      <a class="card live" href="glass-colors.html">
-        <div class="card-top"><h3>Kiln Glass Color Search</h3><span class="tag open">Open</span></div>
-        <p>Search Bullseye, Wissmach, Oceanside by name and code.</p>
-      </a>
-      <a class="card live" href="hotshop-colors.html">
-        <div class="card-top"><h3>Hot Shop Glass Color Search</h3><span class="tag open">Open</span></div>
-        <p>Search Kugler, Reichenbach, Gaffer, and Oceanside.</p>
-      </a>
+    <div class="group-head"><h2>Molds and glass</h2></div>
+    <div class="tools">
+      <a class="tool" href="investment-calculator.html"><span class="tool-name">Hand-built mold mix</span><span class="tool-desc">Water, plaster, and silica for each layer of a hand-built mold.</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
+      <a class="tool" href="poured-mold.html"><span class="tool-name">Poured mold mix</span><span class="tool-desc">Water, plaster, and silica for a mold poured in a coddle box.</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
+      <a class="tool" href="investment-ratio.html"><span class="tool-name">Mix by volume</span><span class="tool-desc">Water, plaster, and silica for a set amount of investment.</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
+      <a class="tool" href="glass-calculator.html"><span class="tool-name">How much glass</span><span class="tool-desc">How much glass fills a mold, from the weight of water it holds.</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><h2>Color search</h2></div>
+    <div class="tools">
+      <a class="tool" href="glass-colors.html"><span class="tool-name">Kiln glass colors</span><span class="tool-desc">Bullseye, Wissmach, Oceanside, Reichenbach, and Gaffer.</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
+      <a class="tool" href="hotshop-colors.html"><span class="tool-name">Hot shop colors</span><span class="tool-desc">Kugler, Reichenbach, Gaffer, and Oceanside.</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
     </div>
   </section>
 
   <section class="group">
     <div class="group-head"><h2>Reference</h2></div>
-    <div class="cards">
-      <a class="card live" href="conversion.html">
-        <div class="card-top"><h3>Conversion</h3><span class="tag open">Open</span></div>
-        <p>Celsius / Fahrenheit and cm / inch.</p>
-      </a>
-      <a class="card live" href="bullseye-anneal.html">
-        <div class="card-top"><h3>Bullseye Anneal</h3><span class="tag open">Open</span></div>
-        <p>Published Bullseye anneal chart by thickness.</p>
-      </a>
-      <a class="card live" href="gaffer-anneal.html">
-        <div class="card-top"><h3>Gaffer Lead Anneal</h3><span class="tag open">Open</span></div>
-        <p>Published Gaffer anneal chart by thickness.</p>
-      </a>
-      <a class="card live" href="bullseye-library.html">
-        <div class="card-top"><h3>Bullseye Library</h3><span class="tag open">Open</span></div>
-        <p>Bullseye's free TechNotes, charts and tip sheets as PDF links, including the reactive / non-reactive chart.</p>
-      </a>
+    <div class="tools">
+      <a class="tool" href="bullseye-anneal.html"><span class="tool-name">Bullseye anneal chart</span><span class="tool-desc">Anneal steps by thickness, from Bullseye.</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
+      <a class="tool" href="gaffer-anneal.html"><span class="tool-name">Gaffer anneal chart</span><span class="tool-desc">Anneal steps by thickness for Gaffer lead crystal.</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
+      <a class="tool" href="bullseye-library.html"><span class="tool-name">Bullseye library</span><span class="tool-desc">Bullseye's free tech notes, charts, and tip sheets.</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
+      <a class="tool" href="conversion.html"><span class="tool-name">Conversions</span><span class="tool-desc">&deg;F and &deg;C, ramp rates, centimeters and inches.</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
     </div>
   </section>
 
   <section class="group" id="save">
-    <div class="group-head"><h2>Save to your phone</h2></div>
+    <details class="fold">
+    <summary class="group-head"><h2>Save to your phone</h2><span class="fold-hint">how to</span></summary>
     <div class="save-panel">
       <p class="save-lead">Add the workbook to your home screen and it opens full screen like an app. <b>Pick your device:</b></p>
       <div class="save-grid">
@@ -193,8 +185,8 @@
           <div class="save-col-head"><span class="os">iPhone / iPad</span><span class="hint">Safari</span></div>
           <ol>
             <li>Tap the <b>&bull;&bull;&bull;</b> (More) button in the bottom-right of Safari.</li>
-            <li>Tap <b>Share</b> &mdash; the square with an arrow pointing up out of it.</li>
-            <li>Tap <b>Add to Home Screen</b> &mdash; the square with a <b>+</b> inside.</li>
+            <li>Tap <b>Share</b> (the square with an arrow pointing up).</li>
+            <li>Tap <b>Add to Home Screen</b> (the square with a <b>+</b> inside).</li>
             <li>Tap <b>Add</b>. The Kiln Workbook icon lands on your home screen.</li>
           </ol>
           <p class="note">Use Safari for this. On older iPhones the Share icon sits right in the toolbar, so you can skip the &bull;&bull;&bull; step.</p>
@@ -218,6 +210,7 @@
         </div>
       </div>
     </div>
+    </details>
   </section>
 
   <section class="group" id="feedback">
