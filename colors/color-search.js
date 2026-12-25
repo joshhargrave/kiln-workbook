@@ -266,10 +266,18 @@
       }
 
       // ---- search
+      // "R229", "r 229", "G36" and "G-36" should all find R-229 / G-036.
+      function codeForms(code) {
+        var m = /^([a-z]+)-?(\d+)(.*)$/i.exec(code || '');
+        if (!m) return '';
+        var n = String(parseInt(m[2], 10));
+        return [m[1] + m[2] + m[3], m[1] + n + m[3], m[1] + '-' + n + m[3]].join(' ');
+      }
+
       function hay(c) {
         if (c._h) return c._h;
         c._h = [
-          c.code, c.name, c.brand, c.german_name || '', c.also_known_as || '',
+          c.code, codeForms(c.code), c.name, c.brand, c.german_name || '', c.also_known_as || '',
           'coe' + (c.coe || ''), (c.category || '').replace(/_/g, ' '), c.hue || '',
           CHEM_LABEL[c.chemistry] || '', behLabel(c) || '', c.leadfree ? 'lead-free' : '',
           (c.variants || []).map(function (v) { return (v.suffix || '') + ' ' + (v.description || ''); }).join(' '),
