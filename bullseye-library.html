@@ -18,67 +18,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --void:#141619; --raised:#1d2025; --raised-2:#22262c;
+    --void:#141619; --raised:#1d2025;
     --hairline:#2c3037; --hairline-bright:#3a4049;
     --ink:#e8e6e1; --ink-dim:#8b9099; --ink-faint:#5f656d;
-    --amber:#ffb040; --amber-fill:rgba(255,176,64,0.09); --amber-line:rgba(255,176,64,0.35);
-    --field-fill:rgba(255,176,64,0.14); --field-line:rgba(255,176,64,0.30);
+    --amber:#ffb040;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{background:var(--void);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;
     font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;padding:28px 22px 60px}
   .wrap{max-width:1040px;margin:0 auto}
-
   .crumb{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.14em;
-    text-transform:uppercase;color:var(--ink-dim);text-decoration:none;margin-bottom:14px;transition:color .15s}
+    text-transform:uppercase;color:var(--ink-dim);text-decoration:none;margin-bottom:14px}
   .crumb:hover{color:var(--amber)}
-
-  header{padding-bottom:16px;border-bottom:1px solid var(--hairline);margin-bottom:18px}
-  .title-block h1{font-size:26px;font-weight:700;letter-spacing:-0.02em;margin:0;line-height:1.05}
-  .title-block .eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.22em;
+  header{padding-bottom:16px;border-bottom:1px solid var(--hairline);margin-bottom:22px}
+  h1{font-size:26px;font-weight:700;letter-spacing:-0.02em;margin:0;line-height:1.05}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.22em;
     text-transform:uppercase;color:var(--amber);margin:0 0 6px}
-  .title-block .sub{color:var(--ink-dim);font-size:13.5px;margin:6px 0 0;max-width:68ch}
-
-  .tools{position:sticky;top:0;z-index:5;background:var(--void);padding:10px 0 12px;margin-bottom:8px}
-  .search{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--ink);background:var(--field-fill);
-    border:1px solid var(--field-line);border-radius:2px;padding:10px 11px;width:100%;
-    -webkit-appearance:none;appearance:none}
-  .search:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 1px var(--amber-line)}
-  .search::placeholder{color:var(--ink-faint)}
-  .chips{display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
-  .chips::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;
-    color:var(--ink-dim);text-decoration:none;border:1px solid var(--hairline-bright);border-radius:2px;padding:5px 8px;transition:color .15s,border-color .15s}
-  .chip:hover{color:var(--amber);border-color:var(--amber-line)}
-  .count{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-faint);margin-top:8px}
-
-  .group{margin:22px 0 30px;scroll-margin-top:120px}
-  .group-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid var(--hairline)}
-  .group-head h2{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;letter-spacing:0.14em;
-    text-transform:uppercase;color:var(--ink);margin:0}
-  .group-head .note{font-size:12.5px;color:var(--ink-faint)}
-  .group.featured .group-head h2{color:var(--amber)}
-
-  .items{display:grid;grid-template-columns:1fr;gap:10px}
-  @media(min-width:720px){.items{grid-template-columns:1fr 1fr}}
-  .item{position:relative;background:var(--raised);border:1px solid var(--hairline);border-radius:5px;padding:13px 15px 12px 18px;overflow:hidden}
-  .item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--hairline-bright)}
-  .featured .item::before{background:linear-gradient(180deg,#ffd76a,#e8621f,#b23a2e)}
-  .item h3{font-size:15.5px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px;line-height:1.3}
-  .item h3 a{color:var(--ink);text-decoration:none}
-  .item h3 a:hover{color:var(--amber)}
-  .item p{font-size:13px;line-height:1.5;color:var(--ink-dim);margin:0 0 9px}
-  .links{display:flex;flex-wrap:wrap;gap:6px}
-  .links a{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;
-    text-decoration:none;border-radius:2px;padding:4px 8px;white-space:nowrap;transition:opacity .15s,color .15s,border-color .15s}
-  .links a.pdf{color:var(--void);background:var(--amber);font-weight:700}
-  .links a.pdf:hover{opacity:0.85}
-  .links a.web{color:var(--ink-dim);border:1px solid var(--hairline-bright)}
-  .links a.web:hover{color:var(--amber);border-color:var(--amber-line)}
-  .links a:focus-visible,.item h3 a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-  .empty{color:var(--ink-dim);font-size:14px;padding:20px 0;display:none}
-
+  .sub{color:var(--ink-dim);font-size:13.5px;margin:6px 0 0}
+  .lists{columns:1;column-gap:40px}
+  @media(min-width:760px){.lists{columns:2}}
+  .group{break-inside:avoid-column;margin:0 0 26px}
+  .group h2{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--ink);margin:0 0 6px;padding-bottom:7px;border-bottom:1px solid var(--hairline)}
+  .group.featured h2{color:var(--amber)}
+  ul{list-style:none;margin:0;padding:0}
+  li{padding:6px 0;border-bottom:1px solid var(--hairline);font-size:14.5px;line-height:1.35}
+  li a{color:var(--ink);text-decoration:none}
+  li a:hover{color:var(--amber)}
+  li a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  li a.alt,li .kind{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:0.06em;
+    text-transform:uppercase;margin-left:8px;white-space:nowrap}
+  li a.alt{color:var(--amber)}
+  li .kind{color:var(--ink-faint)}
   footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:30px;padding-top:14px;
     border-top:1px solid var(--hairline);font-size:12px;color:var(--ink-faint)}
   footer a{color:var(--ink-dim)}
@@ -90,1269 +62,193 @@
   <a href="index.html" class="crumb">&lsaquo; Index</a>
 
   <header>
-    <div class="title-block">
-      <p class="eyebrow">Kiln Forming Workbook &middot; Reference</p>
-      <h1>Bullseye Library</h1>
-      <p class="sub">Bullseye Glass's free TechNotes, charts, tips and project sheets, 125 in all. Every link opens on bullseyeglass.com. Tap PDF for the printable version.</p>
-    </div>
+    <p class="eyebrow">Kiln Forming Workbook &middot; Reference</p>
+    <h1>Bullseye Library</h1>
+    <p class="sub">Bullseye Glass's free TechNotes, charts and tip sheets. Each link opens the PDF on bullseyeglass.com.</p>
   </header>
 
-  <div class="tools">
-    <input class="search" id="q" type="search" placeholder="Search: reaction, anneal, casting, copper..." autocomplete="off" aria-label="Search the library">
-    <nav class="chips" id="chips" aria-label="Jump to section"></nav>
-    <div class="count" id="count"></div>
-  </div>
-
-  <main id="lib"></main>
-  <p class="empty" id="empty">Nothing matches that. Try a shorter word.</p>
+  <main class="lists">
+  <section class="group featured">
+    <h2>Charts &amp; quick reference</h2>
+    <ul>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/03/the_reactive_potential_of_bullseye_glass.pdf" target="_blank" rel="noopener">Reactive Potential of Bullseye Glass</a> <a class="alt" href="https://www.bullseyeglass.com/wp-content/uploads/reactive_potential_of_bullseye_rod_stringer_ribbon.pdf" target="_blank" rel="noopener">Rod, stringer &amp; ribbon chart</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/get_a_reaction.pdf" target="_blank" rel="noopener">Get a Reaction</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/annealing_thick_slabs_fahrenheit.pdf" target="_blank" rel="noopener">Annealing Thick Slabs</a> <a class="alt" href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/annealing_thick_slabs_celsius.pdf" target="_blank" rel="noopener">°C chart</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/TechNotes_03_-_COE_Does_Not_Equal_Compatibility_-_Bullseye_Glass.pdf" target="_blank" rel="noopener">TechNotes 3: Compatibility of Glasses</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/heatwork_and_cadmium-bearing_glasses.pdf" target="_blank" rel="noopener">Heatwork &amp; Cadmium-Bearing Glasses</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/Gold_Hold_-_Firing_Transparent_Pink_Purple_and_Coral_Colors.pdf" target="_blank" rel="noopener">Gold Hold: Firing Transparent Pink, Purple, and Coral Colors</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/TECHBOOK_ST_idealized_firing_graph.pdf" target="_blank" rel="noopener">Idealized Firing Graph</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/writing-firing-schedules-for-fusing-and-slumping.pdf" target="_blank" rel="noopener">Writing Firing Schedules for Fusing and Slumping</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Mold_Tips_-_Suggested_Slumping_Schedules_-_Fahrenheit_-_Bullseye_Glass.pdf" target="_blank" rel="noopener">Mold Tips: Suggested Slumping Schedules</a> <a class="alt" href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Mold_Tips_-_Suggested_Slumping_Schedules_-_Celsius_-_Bullseye_Glass.pdf" target="_blank" rel="noopener">°C version</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Bullseye_Investment_Mixing_Instructions.pdf" target="_blank" rel="noopener">Investment Mixing Instructions</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Fill_Weight_Chart.pdf" target="_blank" rel="noopener">Fill Weight Chart</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Color_Conversion_Chart.pdf" target="_blank" rel="noopener">Color Conversion Chart</a></li>
+      <li><a href="https://www.bullseyeglass.com/temperature-and-rate-conversion/" target="_blank" rel="noopener">°F/°C Temperature &amp; Rate Conversion Calculator</a> <span class="kind">web page</span></li>
+    </ul>
+  </section>
+  <section class="group">
+    <h2>TechNotes</h2>
+    <ul>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/TechNotes_01_-_Knowing_Your_Kiln_-_Bullseye_Glass.pdf" target="_blank" rel="noopener">TechNotes 1: Knowing Your Kiln</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/technotes_02.pdf" target="_blank" rel="noopener">TechNotes 2: The Vitrigraph Kiln</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/TechNotes_04_-_Heat_and_Glass_-_Bullseye_Glass.pdf" target="_blank" rel="noopener">TechNotes 4: Heat &amp; Glass</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/TechNotes_05_-_Volume_and_Bubble_Control_-_Bullseye_Glass.pdf" target="_blank" rel="noopener">TechNotes 5: Volume &amp; Bubble Control</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/TechNotes_06_-_Preparing_the_Shelf_System_for_a_Large_Kiln_Bullseye_-_Glass.pdf" target="_blank" rel="noopener">TechNotes 6: Preparing the Shelf System for a Large Kiln</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/TechNotes_07_-_A_Multi-point_Measuring_System_-_Bullseye_Glass.pdf" target="_blank" rel="noopener">TechNotes 7: Monitoring Kiln Temperatures for Successful Annealing</a></li>
+    </ul>
+  </section>
+  <section class="group">
+    <h2>TipSheets</h2>
+    <ul>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/tip-sheet-one.pdf" target="_blank" rel="noopener">TipSheet 1: Kilncarving</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/tipsheet_03.pdf" target="_blank" rel="noopener">TipSheet 3: Working Deep</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Tip_Sheet_4.pdf" target="_blank" rel="noopener">TipSheet 4: Designing Your Own Art Glass</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/tip-sheet-5.pdf" target="_blank" rel="noopener">TipSheet 5: Bullseye Box Casting</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/tip-sheet-6.pdf" target="_blank" rel="noopener">TipSheet 6: Roll-Ups</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Tip_Sheet_7_Platemaking.pdf" target="_blank" rel="noopener">TipSheet 7: Platemaking Tips</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/tip-sheet-8.pdf" target="_blank" rel="noopener">TipSheet 8: Basic Lost Wax Kilncasting</a></li>
+    </ul>
+  </section>
+  <section class="group">
+    <h2>Studio Tips</h2>
+    <ul>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/Bullseye_Glass_Inventory_Worksheet.pdf" target="_blank" rel="noopener">Bullseye Glass Inventory Worksheet</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/glass_cleaning_basics.pdf" target="_blank" rel="noopener">Glass Cleaning Basics</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Studio_Tips_-_Glass_Cutting_Basics_-_Bullseye_Glass.pdf" target="_blank" rel="noopener">Glass Cutting Basics</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/kilnforming_project_notes.pdf" target="_blank" rel="noopener">Kilnforming Project Notes</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/pre-firing-your-new-kiln.pdf" target="_blank" rel="noopener">Pre-Firing Your New Kiln</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Safety_in_the_Kiln-Glass_Studio.pdf" target="_blank" rel="noopener">Safety in the Kiln-Glass Studio</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/Tips_for_Tack_Fusing.pdf" target="_blank" rel="noopener">Tips for Tack Fusing: Annealing</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/Tips_for_Tack_Fusing-Slumping.pdf" target="_blank" rel="noopener">Tips for Tack Fusing: Slumping</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/improve_your_cutting.pdf" target="_blank" rel="noopener">Twelve Ways to Improve Your Glass Cutting</a></li>
+    </ul>
+  </section>
+  <section class="group">
+    <h2>Product Use</h2>
+    <ul>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/0843_Opaline_Casting_Tint_Billet.pdf" target="_blank" rel="noopener">0843 Opaline Casting Tint Billet</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/alchemy_glass_notes.pdf" target="_blank" rel="noopener">Alchemy Glasses</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/bubble_population.pdf" target="_blank" rel="noopener">Bubble Population</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/bullseye_brainstorm_textures_and_irids.pdf" target="_blank" rel="noopener">Bullseye Brainstorm: Textures &amp; Irids</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/Color-Line-Paints.pdf" target="_blank" rel="noopener">Color Line Paints</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/drilling_small_holes.pdf" target="_blank" rel="noopener">Drilling Small Holes in Jewelry and Ornaments</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/Food-Safety.pdf" target="_blank" rel="noopener">Food Safety</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/frit_tinting.pdf" target="_blank" rel="noopener">Frit Tinting</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/Fusible_Glass_Bails.pdf" target="_blank" rel="noopener">Fusible Glass Bails 7850</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Diazo-Mixing-Instructions.pdf" target="_blank" rel="noopener">Murakami SP-9500 Diazo Sensitizer Mixing Instructions</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/Reusable_Drop-Out_Molds_with_Silkemat.pdf" target="_blank" rel="noopener">Reusable SilkeMat Drop-Out Molds</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/steel_blue_opalescent.pdf" target="_blank" rel="noopener">Steel Blue Opalescent</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Getting_Started_Stained_Glass.pdf" target="_blank" rel="noopener">Stained Glass: Getting Started</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/Striking_Sheet_for_Stained_Glass_and_Mosaics.pdf" target="_blank" rel="noopener">Striking Sheet for Stained Glass &amp; Mosaics</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/Tekta-Sheet-Glass.pdf" target="_blank" rel="noopener">Tekta Sheet Glass</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/thinfire_shelf_paper.pdf" target="_blank" rel="noopener">ThinFire Shelf Paper</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/tips_for_using_vermiculite_board.pdf" target="_blank" rel="noopener">Tips for Using Vermiculite Board</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/underglaze_pencil.pdf" target="_blank" rel="noopener">Underglaze Pencil</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/using_bullseye_shelf_primer.pdf" target="_blank" rel="noopener">Using Bullseye Shelf Primer</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/color_line_pastes.pdf" target="_blank" rel="noopener">Using Color Line Screen Paste</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/using_milestone_decals.pdf" target="_blank" rel="noopener">Using Milestone Decals</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/what_size_french_cleat_do_i_need.pdf" target="_blank" rel="noopener">What Size French Cleat Do I Need?</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/What-to-Expect-From-Bullseye-Glass.pdf" target="_blank" rel="noopener">What to Expect from Bullseye Glass</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/what_to_expect_from_opaline_striker_frit.pdf" target="_blank" rel="noopener">What to Expect from Opaline Striker Frit</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Working_with_Accucast_Bodygel.pdf" target="_blank" rel="noopener">Working with Accu-Cast 880 Blue</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/ZYP_Tips.pdf" target="_blank" rel="noopener">ZYP Tips for Ceramic Casting Molds</a></li>
+    </ul>
+  </section>
+  <section class="group">
+    <h2>Mold Tips: Bullseye molds</h2>
+    <ul>
+      <li><a href="https://www.bullseyeglass.com/mold-tip-big-bowl/" target="_blank" rel="noopener">Mold Tips: Big Bowl</a> <span class="kind">web page</span></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Mold_Tips_Cone_Bowls.pdf" target="_blank" rel="noopener">Mold Tips: Cone Bowl</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Mold_Tips_Deep_Form.pdf" target="_blank" rel="noopener">Mold Tips: Deep Form</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/mold_tips_heart_mold.pdf" target="_blank" rel="noopener">Mold Tips: Heart Casting Mold (8976)</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/pyramid_casting_mold.pdf" target="_blank" rel="noopener">Mold Tips: Pyramid Casting Mold (8948)</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/Mold_Tips_-_Using_Bullseye_Slumping_Molds_-_Bullseye_Glass.pdf" target="_blank" rel="noopener">Mold Tips: Using Bullseye Slumping Molds</a></li>
+    </ul>
+  </section>
+  <section class="group">
+    <h2>Mold Tips: Colour de Verre molds</h2>
+    <ul>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Aralia_Leaf.pdf" target="_blank" rel="noopener">Aralia Leaf</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Boron_Nitride.pdf" target="_blank" rel="noopener">Boron Nitride Lubricant Aerosol</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Box_Basics.pdf" target="_blank" rel="noopener">Box Basics</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Branches_Pine-Cones_and_Small_Leaves.pdf" target="_blank" rel="noopener">Branches, Pine Cones and Small Leaves</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Cabbage_Leaf.pdf" target="_blank" rel="noopener">Cabbage Leaf</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Feather.pdf" target="_blank" rel="noopener">Feather</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Flaming_Hearts.pdf" target="_blank" rel="noopener">Flaming Hearts</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Holiday_Stars.pdf" target="_blank" rel="noopener">Holiday Stars</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Kiwi_Leaf.pdf" target="_blank" rel="noopener">Kiwi Leaf</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Large_Round_Box_Mold.pdf" target="_blank" rel="noopener">Large Round Box</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Monstera_Leaf.pdf" target="_blank" rel="noopener">Monstera Leaf</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Northwoods_Maple_Leaf.pdf" target="_blank" rel="noopener">Northwoods Maple Leaf</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Offset_Pendants.pdf" target="_blank" rel="noopener">Offset Pendants</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Pillow_Pendants.pdf" target="_blank" rel="noopener">Pillow Pendants</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Simple_Beads.pdf" target="_blank" rel="noopener">Simple Round Beads</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Snowflakes.pdf" target="_blank" rel="noopener">Snowflakes</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/CdV_Tricks_of_the_Trade.pdf" target="_blank" rel="noopener">Tricks of the Trade</a></li>
+    </ul>
+  </section>
+  <section class="group">
+    <h2>Quick Tips</h2>
+    <ul>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_a_riot_of_effects.pdf" target="_blank" rel="noopener">A Riot of Effects</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_alchemy_metallics.pdf" target="_blank" rel="noopener">Alchemy Metallic Palette</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/Quick_Tip_-_Aventurine_Bronze_Palette_Power_-_Bullseye_Glass.pdf" target="_blank" rel="noopener">Aventurine Bronze Palette Power</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_cabochon_circles_from_squares.pdf" target="_blank" rel="noopener">Circles from Squares</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_colorline_dot_bowls.pdf" target="_blank" rel="noopener">Color Line Dot Bowls</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_fibonacci_fade_plate.pdf" target="_blank" rel="noopener">Fibonacci Fade Plate</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_fine_lines.pdf" target="_blank" rel="noopener">Fine Lines</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_fix_surface_flaws.pdf" target="_blank" rel="noopener">Fix Surface Flaws</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_frit_balls.pdf" target="_blank" rel="noopener">Frit Balls</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_fritfetti.pdf" target="_blank" rel="noopener">Fritfetti</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_glimmering_irids.pdf" target="_blank" rel="noopener">Glimmering Irids</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_holiday_punch.pdf" target="_blank" rel="noopener">Holiday Punch</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_inky_blue_brush_strokes.pdf" target="_blank" rel="noopener">Inky Blue Brush Strokes</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_iridescent_squares.pdf" target="_blank" rel="noopener">Iridescent Squares</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/keen_on_green.pdf" target="_blank" rel="noopener">Keen on Green</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_kilncarved_billet.pdf" target="_blank" rel="noopener">Kilncarved Billet</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/03/quick_tip_kilncast_bowl.pdf" target="_blank" rel="noopener">Kilncast and Slumped Bowl</a></li>
+      <li><a href="https://www.bullseyeglass.com/quick-tip-little-wisp-bowls/" target="_blank" rel="noopener">Little Wisp Bowls</a> <span class="kind">web page</span></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_making_a_chevron_design.pdf" target="_blank" rel="noopener">Making a Chevron Design</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_multitasking_molds.pdf" target="_blank" rel="noopener">Multitasking Molds</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_on_edge_with_transparents.pdf" target="_blank" rel="noopener">On the Edge with Transparents</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_opaline_overlay.pdf" target="_blank" rel="noopener">Opaline Overlays</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_petrified_wood.pdf" target="_blank" rel="noopener">Petrified Wood</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_powder_power.pdf" target="_blank" rel="noopener">Powder Power</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_put_a_ring_on_it.pdf" target="_blank" rel="noopener">Put a Ring on It</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_raise_the_bar_on_your_soap_dish.pdf" target="_blank" rel="noopener">Raise the Bar on Your Soap Dish</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_reaction_action.pdf" target="_blank" rel="noopener">Reaction Action</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/Quick_Tip_River_Rock_Reaction.pdf" target="_blank" rel="noopener">River Rock Reaction</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_silver_stripe_jewelry.pdf" target="_blank" rel="noopener">Silver Stripe Jewelry</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_smooth_it_out.pdf" target="_blank" rel="noopener">Smooth It Out</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/QT_sparkle_sparkle.pdf" target="_blank" rel="noopener">Sparkle Sparkle</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_get_the_look_with_stripes_and_dots.pdf" target="_blank" rel="noopener">Stripes and Dots</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_tint_overlay_palette.pdf" target="_blank" rel="noopener">Tint Overlay Palette</a></li>
+    </ul>
+  </section>
+  <section class="group">
+    <h2>Make It projects</h2>
+    <ul>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/dilution_solution.pdf" target="_blank" rel="noopener">Make It: Dilution Solution</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/inline_plate.pdf" target="_blank" rel="noopener">Make It: Inline Plate</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/linear_reactions.pdf" target="_blank" rel="noopener">Make It: Linear Reaction Plate</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/opaline_sushi_set.pdf" target="_blank" rel="noopener">Make It: Opaline Sushi Set</a></li>
+      <li><a href="https://www.bullseyeglass.com/wp-content/uploads/2023/02/make_it_tint_tone_plate.pdf" target="_blank" rel="noopener">Make It: Tint Tone Plate</a></li>
+    </ul>
+  </section>
+  <section class="group">
+    <h2>Videos</h2>
+    <ul>
+      <li><a href="http://videos.bullseyeglass.com/wp-content/uploads/2024/11/L195_quick_tip_circles_from_squares_decal_edition.pdf" target="_blank" rel="noopener">Circles from Squares: Decals (video)</a></li>
+      <li><a href="https://videos.bullseyeglass.com/videos/quick-tip-quick-circles-with-the-studio-circle-cutter/" target="_blank" rel="noopener">Quick Circles with the Studio Circle Cutter (video)</a> <span class="kind">video</span></li>
+      <li><a href="http://videos.bullseyeglass.com/wp-content/uploads/2024/11/L188_quick_tip_wet_scraping_kiln_shelves.pdf" target="_blank" rel="noopener">Wet Scraping Kiln Shelves (video)</a></li>
+    </ul>
+  </section>
+  </main>
 
   <footer>
     <span>Joshua Hargrave &middot; Kiln Forming Workbook</span>
     <span>Articles &copy; Bullseye Glass Co. &middot; <a href="https://www.bullseyeglass.com/index-of-articles/" target="_blank" rel="noopener">Bullseye's full index</a></span>
   </footer>
 </div>
-<script>
-"use strict";
-const LIB = {
-"groups": [
-{
-"id": "charts",
-"name": "Charts &amp; quick reference",
-"note": "The ones you reach for at the kiln."
-},
-{
-"id": "technotes",
-"name": "TechNotes",
-"note": "Bullseye's core technical papers."
-},
-{
-"id": "tipsheets",
-"name": "TipSheets",
-"note": "Technique guides: kilncarving, box casting, lost wax and more."
-},
-{
-"id": "studio",
-"name": "Studio Tips",
-"note": "Cutting, cleaning, safety, schedules and record sheets."
-},
-{
-"id": "product",
-"name": "Product Use",
-"note": "How specific glasses, papers, primers and mold materials behave."
-},
-{
-"id": "molds",
-"name": "Mold Tips: Bullseye molds",
-"note": ""
-},
-{
-"id": "cdv",
-"name": "Mold Tips: Colour de Verre molds",
-"note": ""
-},
-{
-"id": "quick",
-"name": "Quick Tips",
-"note": "Short one-page techniques and color ideas."
-},
-{
-"id": "makeit",
-"name": "Make It projects",
-"note": "Full project write-ups. The PDF has the complete steps."
-},
-{
-"id": "video",
-"name": "Videos",
-"note": "Short free videos on videos.bullseyeglass.com."
-}
-],
-"items": [
-{
-"g": "charts",
-"t": "Reactive Potential of Bullseye Glass",
-"d": "The reactive / non-reactive chart. Styles grouped by lead, copper and sulfur content, plus the ones that won't react.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/03/the_reactive_potential_of_bullseye_glass.pdf",
-"page": "https://www.bullseyeglass.com/reactive-potential-of-bullseye-glass/",
-"x": [
-[
-"Rod, stringer & ribbon chart",
-"https://www.bullseyeglass.com/wp-content/uploads/reactive_potential_of_bullseye_rod_stringer_ribbon.pdf"
-]
-],
-"o": 0
-},
-{
-"g": "charts",
-"t": "Get a Reaction",
-"d": "How copper and sulfur bearing glasses react with each other, copper leaf and silver foil.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/get_a_reaction.pdf",
-"page": "https://www.bullseyeglass.com/get-a-reaction/",
-"x": [],
-"o": 1
-},
-{
-"g": "charts",
-"t": "Annealing Thick Slabs",
-"d": "Anneal soak times and cooling rates by slab thickness. °F and °C charts.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/annealing_thick_slabs_fahrenheit.pdf",
-"page": "https://www.bullseyeglass.com/annealing-thick-slabs/",
-"x": [
-[
-"°C chart",
-"https://www.bullseyeglass.com/wp-content/uploads/2023/02/annealing_thick_slabs_celsius.pdf"
-]
-],
-"o": 2
-},
-{
-"g": "charts",
-"t": "TechNotes 3: Compatibility of Glasses",
-"d": "Why matching COE numbers does not guarantee glasses are compatible, and what matters instead.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/TechNotes_03_-_COE_Does_Not_Equal_Compatibility_-_Bullseye_Glass.pdf",
-"page": "https://www.bullseyeglass.com/technotes-3-compatibility-of-glass/",
-"x": [],
-"o": 3
-},
-{
-"g": "charts",
-"t": "Heatwork & Cadmium-Bearing Glasses",
-"d": "How heatwork affects cadmium reds, oranges and yellows, and their tested firing limits at 1500°F.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/heatwork_and_cadmium-bearing_glasses.pdf",
-"page": "https://www.bullseyeglass.com/heatwork-and-cadmium-bearing-glass/",
-"x": [],
-"o": 4
-},
-{
-"g": "charts",
-"t": "Gold Hold: Firing Transparent Pink, Purple, and Coral Colors",
-"d": "Using a 1200°F hold of about two hours to develop gold-bearing pink, purple and coral.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/Gold_Hold_-_Firing_Transparent_Pink_Purple_and_Coral_Colors.pdf",
-"page": "https://www.bullseyeglass.com/gold-hold-firing-transparent-pink-purple-and-coral-colors/",
-"x": [],
-"o": 5
-},
-{
-"g": "charts",
-"t": "Idealized Firing Graph",
-"d": "Graph and explanation of the eight stages of a typical kiln firing schedule.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/TECHBOOK_ST_idealized_firing_graph.pdf",
-"page": "https://www.bullseyeglass.com/idealized-firing-graph/",
-"x": [],
-"o": 6
-},
-{
-"g": "charts",
-"t": "Writing Firing Schedules for Fusing and Slumping",
-"d": "Step-by-step method and flowchart for writing your own fusing and slumping schedules.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/writing-firing-schedules-for-fusing-and-slumping.pdf",
-"page": "https://www.bullseyeglass.com/writing-firing-schedules-for-fusing-and-slumping/",
-"x": [],
-"o": 7
-},
-{
-"g": "charts",
-"t": "Mold Tips: Suggested Slumping Schedules",
-"d": "Starting slump schedules for Bullseye molds, with tips on checking the slump. °F and °C.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/Mold_Tips_-_Suggested_Slumping_Schedules_-_Fahrenheit_-_Bullseye_Glass.pdf",
-"page": "https://www.bullseyeglass.com/suggested-slumping-schedules/",
-"x": [
-[
-"°C version",
-"https://www.bullseyeglass.com/wp-content/uploads/2023/02/Mold_Tips_-_Suggested_Slumping_Schedules_-_Celsius_-_Bullseye_Glass.pdf"
-]
-],
-"o": 8
-},
-{
-"g": "charts",
-"t": "Investment Mixing Instructions",
-"d": "Water to powder ratios, slaking, mixing times and safe disposal for Bullseye casting investment.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/Bullseye_Investment_Mixing_Instructions.pdf",
-"page": "https://www.bullseyeglass.com/bullseye-investment-mixing-instructions/",
-"x": [],
-"o": 9
-},
-{
-"g": "charts",
-"t": "Fill Weight Chart",
-"d": "Chart of suggested frit fill weights in grams for each Colour de Verre casting mold.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Fill_Weight_Chart.pdf",
-"page": "https://www.bullseyeglass.com/fill-weight-chart/",
-"x": [],
-"o": 10
-},
-{
-"g": "charts",
-"t": "Color Conversion Chart",
-"d": "Approximate CMYK, RGB and HEX values for Bullseye colors, plus a design software palette.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/Color_Conversion_Chart.pdf",
-"page": "https://www.bullseyeglass.com/color-conversion-chart/",
-"x": [],
-"o": 11
-},
-{
-"g": "charts",
-"t": "°F/°C Temperature & Rate Conversion Calculator",
-"d": "Online calculator that converts temperatures and ramp rates between Fahrenheit and Celsius.",
-"pdf": "",
-"page": "https://www.bullseyeglass.com/temperature-and-rate-conversion/",
-"x": [],
-"o": 12
-},
-{
-"g": "technotes",
-"t": "TechNotes 1: Knowing Your Kiln",
-"d": "How to map your kiln's hot and cool zones and adjust firings to match.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/TechNotes_01_-_Knowing_Your_Kiln_-_Bullseye_Glass.pdf",
-"page": "https://www.bullseyeglass.com/index-of-articles/technotes-1-knowing-your-kiln/",
-"x": [],
-"o": 999
-},
-{
-"g": "technotes",
-"t": "TechNotes 2: The Vitrigraph Kiln",
-"d": "History, build and use of the vitrigraph kiln for pulling glass stringers and cane.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/technotes_02.pdf",
-"page": "https://www.bullseyeglass.com/technotes-2-the-vitrigraph-kiln/",
-"x": [],
-"o": 999
-},
-{
-"g": "technotes",
-"t": "TechNotes 4: Heat & Glass",
-"d": "How glass softens gradually with heat and what happens at each kilnforming temperature range.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/TechNotes_04_-_Heat_and_Glass_-_Bullseye_Glass.pdf",
-"page": "https://www.bullseyeglass.com/technotes-4-heat-glass/",
-"x": [],
-"o": 999
-},
-{
-"g": "technotes",
-"t": "TechNotes 5: Volume & Bubble Control",
-"d": "How layer count and the 6 mm rule affect spread, shrink and trapped bubbles.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/TechNotes_05_-_Volume_and_Bubble_Control_-_Bullseye_Glass.pdf",
-"page": "https://www.bullseyeglass.com/technotes-5-volume-bubble-control/",
-"x": [],
-"o": 999
-},
-{
-"g": "technotes",
-"t": "TechNotes 6: Preparing the Shelf System for a Large Kiln",
-"d": "Steps to level a large kiln and build a flat, seamless shelf and subshelf system.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/TechNotes_06_-_Preparing_the_Shelf_System_for_a_Large_Kiln_Bullseye_-_Glass.pdf",
-"page": "https://www.bullseyeglass.com/technotes-6-preparing-the-shelf-system-for-a-large-kiln/",
-"x": [],
-"o": 999
-},
-{
-"g": "technotes",
-"t": "TechNotes 7: Monitoring Kiln Temperatures for Successful Annealing",
-"d": "Using multiple thermocouples and a pyrometer to track temperature differences during annealing.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/TechNotes_07_-_A_Multi-point_Measuring_System_-_Bullseye_Glass.pdf",
-"page": "https://www.bullseyeglass.com/technotes-7-monitoring-kiln-temperatures-for-successful-annealing/",
-"x": [],
-"o": 999
-},
-{
-"g": "tipsheets",
-"t": "TipSheet 1: Kilncarving",
-"d": "Materials and steps for firing glass over cut fiber paper to get bas-relief texture.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/tip-sheet-one.pdf",
-"page": "https://www.bullseyeglass.com/tipsheet-1-kilncarving/",
-"x": [],
-"o": 999
-},
-{
-"g": "tipsheets",
-"t": "TipSheet 3: Working Deep",
-"d": "Stack firing layers of sheet glass to suspend imagery and color inside thick clear glass.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/tipsheet_03.pdf",
-"page": "https://www.bullseyeglass.com/tipsheet-3-working-deep/",
-"x": [],
-"o": 999
-},
-{
-"g": "tipsheets",
-"t": "TipSheet 4: Designing Your Own Art Glass",
-"d": "Making custom patterned sheet glass from frit, powder and stringers using basic design elements.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/Tip_Sheet_4.pdf",
-"page": "https://www.bullseyeglass.com/tipsheet-4-designing-your-own-art-glass/",
-"x": [],
-"o": 999
-},
-{
-"g": "tipsheets",
-"t": "TipSheet 5: Bullseye Box Casting",
-"d": "Casting a reverse-relief block in a reusable vermiculite box mold with plaster/silica inserts.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/tip-sheet-5.pdf",
-"page": "https://www.bullseyeglass.com/tipsheet-5-bullseye-box-casting/",
-"x": [],
-"o": 999
-},
-{
-"g": "tipsheets",
-"t": "TipSheet 6: Roll-Ups",
-"d": "Background and method for picking up kiln-fused sheet glass onto a blowpipe as a roll-up.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/tip-sheet-6.pdf",
-"page": "https://www.bullseyeglass.com/tipsheet-6-roll-ups/",
-"x": [],
-"o": 999
-},
-{
-"g": "tipsheets",
-"t": "TipSheet 7: Platemaking Tips",
-"d": "Three tips for fused plates: base thickness, edge clearance and firing iridescent glass.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/Tip_Sheet_7_Platemaking.pdf",
-"page": "https://www.bullseyeglass.com/tipsheet-7-platemaking/",
-"x": [],
-"o": 999
-},
-{
-"g": "tipsheets",
-"t": "TipSheet 8: Basic Lost Wax Kilncasting",
-"d": "Step-by-step lost wax kilncasting, from wax model and two-layer mold to coldworking.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/tip-sheet-8.pdf",
-"page": "https://www.bullseyeglass.com/tipsheet-8-basic-lost-wax-kilncasting/",
-"x": [],
-"o": 999
-},
-{
-"g": "studio",
-"t": "Bullseye Glass Inventory Worksheet",
-"d": "Printable worksheet for tracking your glass stock and knowing when to reorder.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/Bullseye_Glass_Inventory_Worksheet.pdf",
-"page": "https://www.bullseyeglass.com/inventory-worksheet/",
-"x": [],
-"o": 999
-},
-{
-"g": "studio",
-"t": "Glass Cleaning Basics",
-"d": "Which cleaners and towels to use so glass fires clean without residue or devit.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/glass_cleaning_basics.pdf",
-"page": "https://www.bullseyeglass.com/glass-cleaning-basics/",
-"x": [],
-"o": 999
-},
-{
-"g": "studio",
-"t": "Glass Cutting Basics",
-"d": "Basic principles of scoring and breaking glass cleanly with a cutter wheel.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/Studio_Tips_-_Glass_Cutting_Basics_-_Bullseye_Glass.pdf",
-"page": "https://www.bullseyeglass.com/glass-cutting-basics/",
-"x": [],
-"o": 999
-},
-{
-"g": "studio",
-"t": "Kilnforming Project Notes",
-"d": "Printable binder forms for recording each kilnforming project and its firing.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/kilnforming_project_notes.pdf",
-"page": "https://www.bullseyeglass.com/kilnforming-project-notes/",
-"x": [],
-"o": 999
-},
-{
-"g": "studio",
-"t": "Pre-Firing Your New Kiln",
-"d": "Schedule for burning off residue from a new kiln and primed shelves before first use.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/pre-firing-your-new-kiln.pdf",
-"page": "https://www.bullseyeglass.com/pre-firing-your-new-kiln/",
-"x": [],
-"o": 999
-},
-{
-"g": "studio",
-"t": "Safety in the Kiln-Glass Studio",
-"d": "Studio safety basics: ventilation, protective gear, kiln power and infrared eye protection.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/Safety_in_the_Kiln-Glass_Studio.pdf",
-"page": "https://www.bullseyeglass.com/safety-in-the-kiln-glass-studio/",
-"x": [],
-"o": 999
-},
-{
-"g": "studio",
-"t": "Tips for Tack Fusing: Annealing",
-"d": "How to anneal uneven tack-fused pieces: longer soaks at 900°F and gentle venting.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/Tips_for_Tack_Fusing.pdf",
-"page": "https://www.bullseyeglass.com/tips-for-tack-fusing/",
-"x": [],
-"o": 999
-},
-{
-"g": "studio",
-"t": "Tips for Tack Fusing: Slumping",
-"d": "How to slump tack-fused pieces of uneven thickness with slow, even heating and cooling.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/Tips_for_Tack_Fusing-Slumping.pdf",
-"page": "https://www.bullseyeglass.com/tips-for-tack-fusing-slumping/",
-"x": [],
-"o": 999
-},
-{
-"g": "studio",
-"t": "Twelve Ways to Improve Your Glass Cutting",
-"d": "Twelve practical tips on cutters, cutting oil, wheel angle and scoring technique.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/improve_your_cutting.pdf",
-"page": "https://www.bullseyeglass.com/12-ways-to-improve-your-glass-cutting/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "0843 Opaline Casting Tint Billet",
-"d": "Strike schedule for developing color in Opaline Casting Tint: 1000°F hold, 1225°F strike.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/0843_Opaline_Casting_Tint_Billet.pdf",
-"page": "",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Alchemy Glasses",
-"d": "How Silver-to-Gold and Silver-to-Bronze glasses turn fired silver foil gold or bronze.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/alchemy_glass_notes.pdf",
-"page": "https://www.bullseyeglass.com/alchemy-glasses/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Bubble Population",
-"d": "Why smaller frit traps more bubbles, and how to use that to control transparency.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/bubble_population.pdf",
-"page": "https://www.bullseyeglass.com/bubble-population/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Bullseye Brainstorm: Textures & Irids",
-"d": "Five tile ideas using textured and iridized glass, plus firing irid side down on primer.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/bullseye_brainstorm_textures_and_irids.pdf",
-"page": "https://www.bullseyeglass.com/bullseye-brainstorm/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Color Line Paints",
-"d": "Using lead-free Color Line enamel paints and pens on glass: mixing, firing ranges and techniques.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/Color-Line-Paints.pdf",
-"page": "",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Drilling Small Holes in Jewelry and Ornaments",
-"d": "Drilling clean small holes with 2.1 mm diamond bits using a wet setup and soft support.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/drilling_small_holes.pdf",
-"page": "https://www.bullseyeglass.com/drilling-small-holes/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Food Safety",
-"d": "Capping lead or cadmium glasses with clear for food contact, and when to lab test pieces.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/Food-Safety.pdf",
-"page": "https://www.bullseyeglass.com/food-safety/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Frit Tinting",
-"d": "Mixing small amounts of color powder into clear frit to control saturation in castings.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/frit_tinting.pdf",
-"page": "https://www.bullseyeglass.com/frit-tinting/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Fusible Glass Bails 7850",
-"d": "Attaching fusible glass bails to jewelry and ornaments in two firings, no wire or drilling.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/Fusible_Glass_Bails.pdf",
-"page": "https://www.bullseyeglass.com/fusible-glass-bails-7850/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Murakami SP-9500 Diazo Sensitizer Mixing Instructions",
-"d": "Dissolving diazo sensitizer and mixing it into SBQ or Dualcure screen emulsions, with water amounts.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/Diazo-Mixing-Instructions.pdf",
-"page": "",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Reusable SilkeMat Drop-Out Molds",
-"d": "Making reusable drop-out molds by rigidizing, cutting, firing and priming SilkeMat fiber blanket.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/Reusable_Drop-Out_Molds_with_Silkemat.pdf",
-"page": "https://www.bullseyeglass.com/reusable-drop-out-molds-with-silkemat/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Steel Blue Opalescent",
-"d": "How firing temperature and air exposure shift Steel Blue Opal between blue and silvery gray.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/steel_blue_opalescent.pdf",
-"page": "https://www.bullseyeglass.com/special-effects-steel-blue-opal/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Stained Glass: Getting Started",
-"d": "Intro to striker sheet for stained glass, with free pattern PDFs and beginner video links.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/Getting_Started_Stained_Glass.pdf",
-"page": "https://www.bullseyeglass.com/stained-glass-getting-started/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Striking Sheet for Stained Glass & Mosaics",
-"d": "Firing striker sheet to develop color for stained glass and mosaics without trapping bubbles.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/Striking_Sheet_for_Stained_Glass_and_Mosaics.pdf",
-"page": "https://www.bullseyeglass.com/striking-sheet-for-stained-glass-and-mosaics/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Tekta Sheet Glass",
-"d": "What to expect from non-reactive Tekta Clear sheet: edge tint and washable annealer marks.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/Tekta-Sheet-Glass.pdf",
-"page": "https://www.bullseyeglass.com/001100-tekta-clear/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "ThinFire Shelf Paper",
-"d": "Using ThinFire shelf paper as a separator: when to prime, its limits and safe cleanup.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/thinfire_shelf_paper.pdf",
-"page": "https://www.bullseyeglass.com/thinfire-shelf-paper/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Tips for Using Vermiculite Board",
-"d": "Cutting and shaping vermiculite board safely, pre-firing it, and why it is not a shelf.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/tips_for_using_vermiculite_board.pdf",
-"page": "https://www.bullseyeglass.com/tips-for-using-vermiculite-board/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Underglaze Pencil",
-"d": "Drawing on glass with underglaze pencil: surface prep, full fuse firing and layering line work.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/underglaze_pencil.pdf",
-"page": "https://www.bullseyeglass.com/underglaze-pencil/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Using Bullseye Shelf Primer",
-"d": "Mixing, applying, drying, reusing and storing shelf primer for kiln shelves and molds.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/using_bullseye_shelf_primer.pdf",
-"page": "https://www.bullseyeglass.com/using-bullseye-shelf-primer/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Using Color Line Screen Paste",
-"d": "Screen printing Color Line paste on sheet glass: prep, printing, cleanup, safety and firing.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/color_line_pastes.pdf",
-"page": "https://www.bullseyeglass.com/using-color-line-screen-paste/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Using Milestone Decals",
-"d": "Soaking, placing, squeegeeing and drying Milestone decals on prefired glass before firing.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/using_milestone_decals.pdf",
-"page": "https://www.bullseyeglass.com/using-milestone-decals/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "What Size French Cleat Do I Need?",
-"d": "Choosing a French cleat size by piece weight, then gluing, curing and hanging the work.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/what_size_french_cleat_do_i_need.pdf",
-"page": "https://www.bullseyeglass.com/what-size-french-cleat/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "What to Expect from Bullseye Glass",
-"d": "Sheet thicknesses, batch color variation and heatwork shifts, and why to test your own firings.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/What-to-Expect-From-Bullseye-Glass.pdf",
-"page": "https://www.bullseyeglass.com/what-to-expect-from-bullseye-glass/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "What to Expect from Opaline Striker Frit",
-"d": "How opaline striker frit stays translucent up to 1480°F but turns opaque with more heatwork.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/what_to_expect_from_opaline_striker_frit.pdf",
-"page": "https://www.bullseyeglass.com/what-to-expect-from-opaline-frit/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "Working with Accu-Cast 880 Blue",
-"d": "Mixing, pouring and cleaning up Accu-Cast 880 alginate for fast mold making.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/Working_with_Accucast_Bodygel.pdf",
-"page": "https://www.bullseyeglass.com/working-with-accucast-blue/",
-"x": [],
-"o": 999
-},
-{
-"g": "product",
-"t": "ZYP Tips for Ceramic Casting Molds",
-"d": "How many coats of ZYP boron nitride to spray on casting molds, loading glass, and cleanup.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/ZYP_Tips.pdf",
-"page": "https://www.bullseyeglass.com/zyp-tips/",
-"x": [],
-"o": 999
-},
-{
-"g": "molds",
-"t": "Mold Tips: Big Bowl",
-"d": "Two-stage slumping, mold elevation and re-priming tips for the Big Bowl mold.",
-"pdf": "",
-"page": "https://www.bullseyeglass.com/mold-tip-big-bowl/",
-"x": [],
-"o": 999
-},
-{
-"g": "molds",
-"t": "Mold Tips: Cone Bowl",
-"d": "Sizing glass, even heating and re-priming advice for steep Cone Bowl slumping molds.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/Mold_Tips_Cone_Bowls.pdf",
-"page": "https://www.bullseyeglass.com/mold-tip-cone-bowl/",
-"x": [],
-"o": 999
-},
-{
-"g": "molds",
-"t": "Mold Tips: Deep Form",
-"d": "Slumping a 15.5 inch stacked circle over three firings into a deep vessel.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/Mold_Tips_Deep_Form.pdf",
-"page": "https://www.bullseyeglass.com/mold-tip-deep-form/",
-"x": [],
-"o": 999
-},
-{
-"g": "molds",
-"t": "Mold Tips: Heart Casting Mold (8976)",
-"d": "Glass weight for set thickness, mold priming and prep for the heart casting mold.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/mold_tips_heart_mold.pdf",
-"page": "https://www.bullseyeglass.com/mold-tip-heart-casting/",
-"x": [],
-"o": 999
-},
-{
-"g": "molds",
-"t": "Mold Tips: Pyramid Casting Mold (8948)",
-"d": "How much glass to use, mold separator prep and expected finish for the pyramid mold.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/pyramid_casting_mold.pdf",
-"page": "https://www.bullseyeglass.com/mold-tip-pyramid/",
-"x": [],
-"o": 999
-},
-{
-"g": "molds",
-"t": "Mold Tips: Using Bullseye Slumping Molds",
-"d": "Priming and re-priming slumping molds with shelf primer, kiln placement and test firing.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/Mold_Tips_-_Using_Bullseye_Slumping_Molds_-_Bullseye_Glass.pdf",
-"page": "https://www.bullseyeglass.com/mold-tips-using-bullseye-slumping-molds/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Aralia Leaf",
-"d": "Colour de Verre Aralia Leaf mold project for casting leaves and slumping plates or bowls.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Aralia_Leaf.pdf",
-"page": "https://www.bullseyeglass.com/aralia-leaf/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Boron Nitride Lubricant Aerosol",
-"d": "Using ZYP boron nitride spray on Colour de Verre molds for clean, glossy castings.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Boron_Nitride.pdf",
-"page": "https://www.bullseyeglass.com/boron-nitride/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Box Basics",
-"d": "Fill weights, firing schedules and techniques for Colour de Verre box base and lid molds.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Box_Basics.pdf",
-"page": "https://www.bullseyeglass.com/box-basics/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Branches, Pine Cones and Small Leaves",
-"d": "Project instructions for casting glass branches, pine cones and small leaves in Colour de Verre molds.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Branches_Pine-Cones_and_Small_Leaves.pdf",
-"page": "https://www.bullseyeglass.com/branches-pine-cones-leaves/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Cabbage Leaf",
-"d": "Casting realistic glass leaves and slumping wavy-edged plates with the Cabbage Leaf mold.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Cabbage_Leaf.pdf",
-"page": "https://www.bullseyeglass.com/cabbage-leaf/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Feather",
-"d": "Project instructions for casting detailed glass feathers in the Colour de Verre Feather mold.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Feather.pdf",
-"page": "https://www.bullseyeglass.com/feather/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Flaming Hearts",
-"d": "Project instructions for casting flaming heart pieces in a Colour de Verre mold.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Flaming_Hearts.pdf",
-"page": "https://www.bullseyeglass.com/flaming-hearts/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Holiday Stars",
-"d": "Project instructions for casting star ornaments in the Colour de Verre Holiday Stars mold.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Holiday_Stars.pdf",
-"page": "https://www.bullseyeglass.com/holiday-stars/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Kiwi Leaf",
-"d": "Casting kiwi leaves and slumping small plates, bowls or wall pieces with the Kiwi Leaf mold.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Kiwi_Leaf.pdf",
-"page": "https://www.bullseyeglass.com/kiwi-leaf/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Large Round Box",
-"d": "Filling the two-part Large Round Box mold with frit or sheet glass.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Large_Round_Box_Mold.pdf",
-"page": "https://www.bullseyeglass.com/large-round-box/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Monstera Leaf",
-"d": "Project instructions for casting glass leaves in the Colour de Verre Monstera Leaf mold.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Monstera_Leaf.pdf",
-"page": "https://www.bullseyeglass.com/monstera-leaf/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Northwoods Maple Leaf",
-"d": "Casting a maple leaf and using the mold's back as a slumping surface for a plate.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Northwoods_Maple_Leaf.pdf",
-"page": "https://www.bullseyeglass.com/northwoods-maple-leaf/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Offset Pendants",
-"d": "Ways to fill and fire the Colour de Verre Offset Pendants mold for glass jewelry.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Offset_Pendants.pdf",
-"page": "https://www.bullseyeglass.com/off-set-pendants/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Pillow Pendants",
-"d": "Ways to fill and fire the Colour de Verre Pillow Pendants mold for custom pendants.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Pillow_Pendants.pdf",
-"page": "https://www.bullseyeglass.com/pillow-pendants/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Simple Round Beads",
-"d": "Casting modular round glass beads in Colour de Verre bead molds for rearrangeable jewelry.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Simple_Beads.pdf",
-"page": "https://www.bullseyeglass.com/simple-beads/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Snowflakes",
-"d": "Filling and firing Colour de Verre Snowflake molds for ornaments or tack fusing onto plates.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Snowflakes.pdf",
-"page": "https://www.bullseyeglass.com/snow-flakes/",
-"x": [],
-"o": 999
-},
-{
-"g": "cdv",
-"t": "Tricks of the Trade",
-"d": "Colour de Verre tips on ZYP spray, firing and cleanup when using their casting molds.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/CdV_Tricks_of_the_Trade.pdf",
-"page": "https://www.bullseyeglass.com/tricks-of-the-trade/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "A Riot of Effects",
-"d": "Layup of sulfur glass, silver foil and copper frit that triggers varied reaction colors.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_a_riot_of_effects.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-a-riot-of-effects/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Alchemy Metallic Palette",
-"d": "Layering Alchemy Clear over silver foil for gold and bronze tones, with layout and firing.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_alchemy_metallics.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-alchemy-metallic-palette/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Aventurine Bronze Palette Power",
-"d": "Tested glass pairings with Aventurine Bronze for dark sparkly palettes, plus a project to try.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/Quick_Tip_-_Aventurine_Bronze_Palette_Power_-_Bullseye_Glass.pdf",
-"page": "https://www.bullseyeglass.com/aventurine-bronze-palette-power/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Circles from Squares",
-"d": "Fusing stacked glass squares into round cabochons using 6 mm and 3 mm layers.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_cabochon_circles_from_squares.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-circles-from-squares/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Color Line Dot Bowls",
-"d": "Decorating a fused blank with Color Line paint dots, then fire polishing and slumping a bowl.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_colorline_dot_bowls.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-colorline-dot-bowls/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Fibonacci Fade Plate",
-"d": "Fusing and slumping a plate from strips cut to Fibonacci widths for a color fade.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_fibonacci_fade_plate.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-fibonacci-fade-plate/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Fine Lines",
-"d": "Bending stringers over a candle, fusing under an opal cap, and slumping a square dish.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_fine_lines.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-fine-lines/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Fix Surface Flaws",
-"d": "Fixing devitrified surfaces with clear powder and a short refire near 1425 to 1450 °F.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_fix_surface_flaws.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-fix-surface-flaws/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Frit Balls",
-"d": "Firing coarse frit on a primed shelf into frit balls, plus an Opaline bowl project.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_frit_balls.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-frit-balls/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Fritfetti",
-"d": "Mini frit ball sprinkles fused on an opal base plate, then slumped in a ring mold.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_fritfetti.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-fritfetti/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Glimmering Irids",
-"d": "Sifting clear powder through leaf stencils onto iridized glass for a shimmering fused effect.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_glimmering_irids.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-glimmering-shimmering-irids/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Holiday Punch",
-"d": "Fusing punched silver foil shapes between Tomato Red Opal and Clear, with silver reaction notes.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_holiday_punch.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-holiday-punch/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Inky Blue Brush Strokes",
-"d": "Painting GlasTac strokes and sifting Aventurine Blue powder for sumi-e style brush marks.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_inky_blue_brush_strokes.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-inky-blue-brush-strokes/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Iridescent Squares",
-"d": "Cutting Rainbow Iridescent glass into squares, arranging color shifts, capping with clear for a mosaic.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_iridescent_squares.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-iridescent-squares/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Keen on Green",
-"d": "Making greens by layering colors, with Clear Thin spacers to stop dark reactions.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/keen_on_green.pdf",
-"page": "",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Kilncarved Billet",
-"d": "Kilncarving a billet over cut fiber paper so the glass takes the design's texture.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_kilncarved_billet.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-kilncarved-billet/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Kilncast and Slumped Bowl",
-"d": "Calculating glass for a cast disc, tinting clear frit warm, then slumping it into a bowl.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/03/quick_tip_kilncast_bowl.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-kilncast-and-slumped-bowl/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Little Wisp Bowls",
-"d": "Layering clear, white streaky and tint, full fusing, then slumping so color gathers at the rim.",
-"pdf": "",
-"page": "https://www.bullseyeglass.com/quick-tip-little-wisp-bowls/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Making a Chevron Design",
-"d": "Cutting Cascade glass into strips and arranging them into a chevron plate capped with Clear.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_making_a_chevron_design.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-making-a-chevron-design/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Multitasking Molds",
-"d": "Slumping smaller blanks in part of a mold to get plates and centerpieces from one mold.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_multitasking_molds.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-multitaking-molds/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "On the Edge with Transparents",
-"d": "Stacking transparent strips on edge deepens color, a quick way to preview thickness effects.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_on_edge_with_transparents.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-on-the-edge-with-transparents/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Opaline Overlays",
-"d": "How Opaline over light or dark glass creates new colors, subtle to dramatic.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_opaline_overlay.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-opaline-overlays/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Petrified Wood",
-"d": "Petrified Wood reactions at full fuse, pushed red with copper glasses or pooled with clear frit.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_petrified_wood.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-petrified-wood/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Powder Power",
-"d": "Dusting Clear powder between layers for smaller bubbles and a flatter full-fused piece.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_powder_power.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-powder-power/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Put a Ring on It",
-"d": "Cutting nested rings and a center circle that fit, then fusing under Opaline and slumping.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_put_a_ring_on_it.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-put-a-ring-on-it/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Raise the Bar on Your Soap Dish",
-"d": "Tack fusing rods onto a fused base, then slumping it in a soap dish mold.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_raise_the_bar_on_your_soap_dish.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-raise-the-bar-on-your-soap-dish/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Reaction Action",
-"d": "Nine Bullseye color pairings (copper, sulfur, reactive opals) that react when fused together.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_reaction_action.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-reaction-action/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "River Rock Reaction",
-"d": "Pebbly part sheet from damp French Vanilla frit dusted with Sunset Coral powder, fired on clear.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/Quick_Tip_River_Rock_Reaction.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-river-rock-reaction/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Silver Stripe Jewelry",
-"d": "Fused jewelry with torn silver foil between red and clear, then shaped, drilled and refired.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_silver_stripe_jewelry.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-silver-stripe-jewelry/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Smooth It Out",
-"d": "Priming and buffing a kiln shelf for a smooth, even bottom surface on fired work.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_smooth_it_out.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-smooth-it-out/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Sparkle Sparkle",
-"d": "Pink over Aventurine Green with a two-hour hold at 1225°F for a red-hued glitter effect.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/QT_sparkle_sparkle.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-sparkle-sparkle/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Stripes and Dots",
-"d": "Making stripe and dot patterns by laying rods on clear or opal sheet and fusing.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_get_the_look_with_stripes_and_dots.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-stripes-and-dots/",
-"x": [],
-"o": 999
-},
-{
-"g": "quick",
-"t": "Tint Overlay Palette",
-"d": "Layering tints under opalescents for a soft palette, with tips for matte finish and crisp seams.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/quick_tip_tint_overlay_palette.pdf",
-"page": "https://www.bullseyeglass.com/quick-tip-tint-overlay-palette/",
-"x": [],
-"o": 999
-},
-{
-"g": "makeit",
-"t": "Make It: Dilution Solution",
-"d": "Project where clear fired over color displaces it, lightening areas to show a white base.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/dilution_solution.pdf",
-"page": "https://www.bullseyeglass.com/make-it-project-dilution-solution/",
-"x": [],
-"o": 999
-},
-{
-"g": "makeit",
-"t": "Make It: Inline Plate",
-"d": "Project plate from clear sheet and stringer; full steps and layup are in the PDF.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/inline_plate.pdf",
-"page": "https://www.bullseyeglass.com/make-it-project-inline-plate/",
-"x": [],
-"o": 999
-},
-{
-"g": "makeit",
-"t": "Make It: Linear Reaction Plate",
-"d": "Two reactive plates with crosshatched turquoise stringers that turn red, using clear stringer as resist.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/linear_reactions.pdf",
-"page": "https://www.bullseyeglass.com/make-it-project-linear-reaction/",
-"x": [],
-"o": 999
-},
-{
-"g": "makeit",
-"t": "Make It: Opaline Sushi Set",
-"d": "Multi-firing project for an Opaline sushi set, starting from a stringer-patterned base sheet.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/opaline_sushi_set.pdf",
-"page": "https://www.bullseyeglass.com/make-it-project-opaline-sushi-set/",
-"x": [],
-"o": 999
-},
-{
-"g": "makeit",
-"t": "Make It: Tint Tone Plate",
-"d": "Monochrome plate from strips of Tint, White and Tekta sheet with subtle color shifts.",
-"pdf": "https://www.bullseyeglass.com/wp-content/uploads/2023/02/make_it_tint_tone_plate.pdf",
-"page": "https://www.bullseyeglass.com/make-it-project-tint-tone-plate/",
-"x": [],
-"o": 999
-},
-{
-"g": "video",
-"t": "Circles from Squares: Decals (video)",
-"d": "Video on applying laser-printable decals to glass circles cut from squares.",
-"pdf": "http://videos.bullseyeglass.com/wp-content/uploads/2024/11/L195_quick_tip_circles_from_squares_decal_edition.pdf",
-"page": "https://videos.bullseyeglass.com/videos/quick-tip-circles-from-squares-decals/",
-"x": [],
-"o": 999
-},
-{
-"g": "video",
-"t": "Quick Circles with the Studio Circle Cutter (video)",
-"d": "Video showing how to cut clean glass circles with a studio circle cutter.",
-"pdf": "",
-"page": "https://videos.bullseyeglass.com/videos/quick-tip-quick-circles-with-the-studio-circle-cutter/",
-"x": [],
-"o": 999
-},
-{
-"g": "video",
-"t": "Wet Scraping Kiln Shelves (video)",
-"d": "Video on cleaning kiln shelves by spraying, scraping, then sweeping off old primer.",
-"pdf": "http://videos.bullseyeglass.com/wp-content/uploads/2024/11/L188_quick_tip_wet_scraping_kiln_shelves.pdf",
-"page": "https://videos.bullseyeglass.com/videos/quick-tip-wet-scraping-kiln-shelves/",
-"x": [],
-"o": 999
-}
-]
-};
-(function(){
-  const lib = document.getElementById("lib"), chips = document.getElementById("chips");
-  const q = document.getElementById("q"), count = document.getElementById("count"), empty = document.getElementById("empty");
-  const el = (tag, cls, text) => { const n = document.createElement(tag); if(cls) n.className = cls; if(text != null) n.textContent = text; return n; };
-  const link = (href, cls, text) => { const a = el("a", cls, text); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; };
-  const cards = [];
-  LIB.groups.forEach(g => {
-    const items = LIB.items.filter(i => i.g === g.id);
-    if(!items.length) return;
-    const sec = el("section", "group" + (g.id === "charts" ? " featured" : ""));
-    sec.id = g.id;
-    const head = el("div", "group-head");
-    const h2 = el("h2"); h2.innerHTML = g.name; head.appendChild(h2);
-    if(g.note) head.appendChild(el("span", "note", g.note));
-    sec.appendChild(head);
-    const grid = el("div", "items");
-    items.forEach(i => {
-      const card = el("article", "item");
-      const h3 = el("h3"); h3.appendChild(link(i.pdf || i.page, "", i.t)); card.appendChild(h3);
-      card.appendChild(el("p", "", i.d));
-      const links = el("div", "links");
-      if(i.pdf) links.appendChild(link(i.pdf, "pdf", "PDF"));
-      (i.x || []).forEach(x => links.appendChild(link(x[1], "pdf", x[0])));
-      if(i.page) links.appendChild(link(i.page, "web", i.g === "video" ? "Watch" : "Web page"));
-      card.appendChild(links);
-      grid.appendChild(card);
-      cards.push({card, sec, text: (i.t + " " + i.d + " " + (i.x||[]).map(x=>x[0]).join(" ")).toLowerCase()});
-    });
-    sec.appendChild(grid);
-    lib.appendChild(sec);
-    const c = el("a", "chip"); c.href = "#" + g.id; c.innerHTML = g.name.replace(/^Mold Tips: /, "Molds: "); chips.appendChild(c);
-  });
-  function filter(){
-    const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    let shown = 0; const live = new Set();
-    cards.forEach(c => { const ok = words.every(w => c.text.includes(w)); c.card.style.display = ok ? "" : "none"; if(ok){ shown++; live.add(c.sec); } });
-    document.querySelectorAll(".group").forEach(s => s.style.display = live.has(s) ? "" : "none");
-    count.textContent = words.length ? shown + " of " + cards.length : cards.length + " items";
-    empty.style.display = shown ? "none" : "block";
-    chips.style.display = words.length ? "none" : "";
-  }
-  q.addEventListener("input", filter);
-  filter();
-})();
-</script>
 </body>
 </html>
